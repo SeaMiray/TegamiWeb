@@ -10,12 +10,5 @@
   <path d="M16 24l40-2-4 9-3 26-26 1-3-26Z" fill="#f48962"/>
   <path d="m21 32 30-2m-24 9 1 10"/>
  </g>
- <!-- little cat on the pavement -->
- <g transform="translate(236 308)">
-  <path d="M7 24C3 27-8 29-7 22s-9-9-9-2q-1 18 23 11" fill="#243752"/>
-  <path d="M3 32C-2 23 1 18 6 14 3 11 4 3 8-5l6 6 8-1 5-8 3 14c1 7-3 10-7 11q4 6 4 15Z" fill="#243752"/>
-  <path d="m11 8 1 1m11-2-1 1" stroke="#fff" stroke-width="3.2"/>
-  <path d="m16 12 1 1" stroke="#ffa98e"/>
- </g>
  <path d="M80 352l70-3m95 7 15-1m132-15 27-2M373 265l-3-11m10 6 7-10m-261 6-7-6"/>
 </svg>

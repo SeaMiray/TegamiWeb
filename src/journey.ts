@@ -21,6 +21,8 @@ class Sequence {
      first,src:'./motion/'+name+first+(name==='fly'&&prefersSmall&&first<25?'-sm':'')+'.webp'
    }))
  }
+ add(first:number,src:string){this.sheets.push({first,src})}
+ ready(frame:number){return !!this.sheets.findLast(s=>s.first<=frame)?.ready}
  warm(count=this.sheets.length){
    for(const sheet of this.sheets.slice(0,count)){
      if(sheet.image)continue
@@ -69,6 +71,7 @@ export function createJourney(request:()=>void){
  const mail=mailRun()
  const craft=new Sequence('.aircraft canvas','plane',[1,17,33],request)
  const fly=new Sequence('.pilot','fly',[1,13,25,37],request)
+ fly.add(53,'./motion/hello1.webp')
  const shop=new Sequence('.assembly','shop',[1,17],request)
  const post=new Sequence('.delivery canvas','post',[1,17,33],request)
  const hero=get('.hero'),bird=get('.bird'),flight=get('.flight')
@@ -78,6 +81,7 @@ export function createJourney(request:()=>void){
  const orchard=get<SVGGElement>('.orchard'),wheels=document.querySelectorAll<SVGElement>('.hub')
  const arc=get<SVGPathElement>('.fold-path'),fold=get<SVGElement>('.fold')
  const arcLength=arc.getTotalLength()
+ const chassis=get<SVGElement>('.bodywork')
  const laneLength=lane.getTotalLength()
  const cards=document.querySelectorAll<HTMLElement>('.gallery article')
  const rates=document.querySelectorAll<HTMLElement>('.plans article')
@@ -94,10 +98,43 @@ export function createJourney(request:()=>void){
  window.addEventListener('resize',resize)
  window.addEventListener('pageshow',resize)
 
+ // Keep the landing itself scroll-controlled. Only the nod plays on its own.
+ let greetingFrame=0, queued=false, greeted=false
+ function stopGreeting(){
+   cancelAnimationFrame(greetingFrame)
+   greetingFrame=0
+   queued=false
+   street.classList.remove('waving')
+ }
+ function greet(){
+   if(!active||!bird.classList.contains('landed')||greetingFrame)return
+   if(!fly.ready(53)){
+     queued=true
+     fly.warm()
+     return
+   }
+   queued=false
+   greeted=true
+   street.classList.add('waving')
+   const start=performance.now()
+   function play(now:number){
+     const frame=Math.floor((now-start)/48)
+     if(frame>=20){
+       fly.draw(52)
+       stopGreeting()
+       return
+     }
+     fly.draw(53+Math.max(0,frame))
+     greetingFrame=requestAnimationFrame(play)
+   }
+   greetingFrame=requestAnimationFrame(play)
+ }
+ bird.addEventListener('click',greet)
  function reset(){
+   stopGreeting()
    document.documentElement.classList.remove('moving')
    for(const el of [flight,bubble,plane,street,perch,...clouds,...ruffles])el.removeAttribute('style')
-   for(const el of [van,world,orchard,fold,arc,...wheels])el.removeAttribute('style')
+   for(const el of [van,world,orchard,fold,arc,chassis,...wheels])el.removeAttribute('style')
    bird.classList.remove('landed','enroute')
    fly.draw(0);shop.draw(0);post.draw(0);craft.draw(0);mail.reset()
    active=false
@@ -138,10 +175,14 @@ export function createJourney(request:()=>void){
    bubble.style.transform='translate('+px(dx)+','+px(dy-.33*size)+')'
    const pose=Math.round(t*52)
    if(t>0){
-      fly.warm()
+      fly.warm(t>.78 ? 5 : 4)
       shop.warm()
    }
-   fly.draw(pose)
+   if(t<.999){
+     if(greetingFrame||queued)stopGreeting()
+     if(t<.6)greeted=false
+   } else if((queued||!greeted)&&y<r.top)greet()
+   if(!greetingFrame)fly.draw(pose)
    for(const [i,el] of clouds.entries()){
      const far=i<3
      const u=ease(0,far ? .68 : .89,t)
@@ -172,6 +213,8 @@ export function createJourney(request:()=>void){
    const pt=lane.getPointAtLength(distance), next=lane.getPointAtLength(distance+3)
    const angle=Math.atan2(next.y-pt.y,next.x-pt.x)
    van.style.transform='translate('+px(pt.x)+','+px(pt.y)+') rotate('+angle+'rad)'
+   const suspension=Math.sin(distance/17)*.9+Math.cos(distance/9)*.42
+   chassis.style.transform='translateY('+px(suspension)+') rotate('+deg(Math.sin(distance/28)*.95)+')'
    wheels.forEach(el=>el.style.transform='rotate('+distance/12+'rad)')
    world.style.transform='translateX('+px((.5-u)*60)+')'
    orchard.style.transform='translateX('+px((.5-u)*-24)+')'
@@ -245,6 +288,7 @@ export function createJourney(request:()=>void){
     const {height,street:town,road:hill,works:gallery,price,flow,contact:note}=geometry
     const changed=(lo:number,hi:number)=>Math.min(previous,y)<=hi&&Math.max(previous,y)>=lo
     if(y<town.top+town.h+100)landing(y)
+    else if(greetingFrame||queued){stopGreeting();fly.draw(52)}
     if(changed(hill.top-height*1.2,hill.top+hill.h))road(y)
     if(changed(gallery.top-height,price.top+price.h))portfolio(y)
     if(changed(gallery.top-height*1.05,flow.top+flow.h)){

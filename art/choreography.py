@@ -35,6 +35,28 @@ def fly():
             feet.location.z=-.493+land*.76
         yield i,round(820-476*smooth(.02,.83,t)),5.7,.13,.19
 
+def hello():
+    # Start exactly at the settled pose. The feet stay planted on the rooftop.
+    for _,size,camera,x,y in fly(): pass
+    head=b.data.objects['Face']
+    eyes=[o for o in head.children if o.name.startswith('Eye') or
+          (o.type=='MESH' and o.active_material==glint)]
+    scales=[o.scale.y for o in eyes]
+    heights=[o.location.y for o in eyes]
+    for i in range(1,21):
+        t=i/21
+        bow=bell(smooth(.02,.91,t))
+        blink=bell(smooth(.27,.58,t))
+        wave=bell(smooth(0,1,t))
+        head.rotation_euler=xyz(4+16*bow,15-21*wave,-4+9*bow)
+        for e,scale,h in zip(eyes,scales,heights):
+            e.scale.y=scale*(1-.91*blink)
+            e.location.y=.038+(h-.038)*(1-.91*blink)
+        wing=b.data.objects['Wing 1']
+        wing.rotation_euler=xyz(0,6-10*wave,-80+(104+15*sin(t*6*pi))*wave)
+        wing.scale=(.6+.22*wave,.91+.06*wave,1)
+        yield i,size,camera,x,y
+
 def shop():
     p=group(None,'Bakery')
     facade=group(p,'Facade')
@@ -100,13 +122,13 @@ def post():
         letter.rotation_euler=xyz(-18-72*u,47*(1-u),30*(1-u)-61*bell(u))
         yield i,490,4.2,0,.57
 
-for name,build in [('fly',fly),('shop',shop),('post',post)]:
+for name,build in [('fly',fly),('hello',hello),('shop',shop),('post',post)]:
     if name not in args:continue
     scene.cycles.samples=2 if draft else 4
     scene.cycles.max_bounces=3
     scene.render.use_persistent_data=True
     for frame,size,scale,x,y in build():
-        if draft and frame not in {'fly':[1,10,18,31,45,52],'shop':[1,10,18,24,32],'post':[1,11,21,30,35,44]}[name]:continue
+        if draft and frame not in {'hello':[3,7,10,14,18],'fly':[1,10,18,31,45,52],'shop':[1,10,18,24,32],'post':[1,11,21,30,35,44]}[name]:continue
         scene.camera.data.ortho_scale=scale
         scene.camera.location.xy=(x,y)
         scene.render.resolution_x=scene.render.resolution_y=248 if draft else size

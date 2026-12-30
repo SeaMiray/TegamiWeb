@@ -5,6 +5,9 @@ const lights=Array.from({length:43},(_,i)=>({x:(i*487+71)%1439,y:(i*i*11+31*i+17
 <div class="harbor" aria-hidden="true">
  <svg class="coast" viewBox="0 0 1440 360" fill="none" xmlns="http://www.w3.org/2000/svg">
    <defs>
+    <radialGradient id="lamp-halo">
+     <stop stop-color="#fff6b0" stop-opacity=".74"/><stop offset=".42" stop-color="#ffe2a1" stop-opacity=".24"/><stop offset="1" stop-color="#ffd890" stop-opacity="0"/>
+    </radialGradient>
     <linearGradient id="lightBeam"><stop stop-color="#fff0a8" stop-opacity="0"/><stop offset="1" stop-color="#ffe595" stop-opacity=".8"/></linearGradient>
     <g id="haven" stroke="#132e4b" stroke-width="3" stroke-linejoin="round">
      <path d="M-28 0v-45L-5-72 21-45V0Z" fill="#7eacc6"/>
@@ -30,6 +33,7 @@ const lights=Array.from({length:43},(_,i)=>({x:(i*487+71)%1439,y:(i*i*11+31*i+17
     <path d="M885 246Q951 200 1046 183T1228 182Q1280 194 1470 207V258H923Z" fill="#33777b" stroke-width="3"/>
     <path d="M1031 235q29-18 72-14m192-8 38 6m-374 15 19-8" stroke-width="2"/>
     <g transform="translate(1170 68)" stroke-width="3.6">
+     <circle class="lamp-glow" r="68" fill="url(#lamp-halo)" stroke="none"/>
      <path class="beam" d="M-4 -4 -598-100 -598 100 -4 6Z" fill="url(#lightBeam)" stroke="none"/>
      <path fill="#fff8dd" d="M-23 20h46l20 123h-87Z"/>
      <path d="M-26 42h52l6 34h-64zm-11 65h74l6 36h-87Z" fill="#ed513c" stroke="none"/>
@@ -45,10 +49,17 @@ const lights=Array.from({length:43},(_,i)=>({x:(i*487+71)%1439,y:(i*i*11+31*i+17
     <path d="M-74 269Q12 240 173 263T443 268Q520 251 634 269T930 264Q1049 248 1178 265T1519 256V384H-74Z" fill="#71b9ce"/>
     <path d="M-5 281h79m12 1h33m205-2h38m40-13h47m30-16h26m86 37h60m45-21h21m141 29h86m23-27h48m79 15h82m25 3h30m81-19h62" stroke="#d5f0ef" stroke-width="4" stroke-linecap="round"/>
    </g>
+   <g class="reflection" stroke="#fff2ac" stroke-linecap="round">
+    {[36,18,51,26,72,42,13].map((size,i)=>
+     <path d={'M'+(1170-size/2+Math.sin(i*5)*12)+' '+(263+i*5.6)+'h'+size} stroke-width={i%2?2.5:4} style={'animation-delay:-'+(i*.37)+'s'}/>)}
+   </g>
    <g class="boat" stroke="#142d47" stroke-width="3" stroke-linejoin="round">
+    <path d="M-79 11h44m-25 6h70m8 0h14" stroke="#dbf9fb" class="wake"/>
+    <g class="swell">
     <path d="M0 0V-65M-22-2 -2-57v55Z" fill="#fff3d8"/>
     <path d="M5-47 32-5H5Z" fill="#ffe2a4"/><path d="M-41-1H42L28 12h-55Z" fill="#de503d"/>
     <path d="M1-68h-21l21 9" fill="#ef674d" stroke-width="2"/>
+    </g>
    </g>
    <path class="foam" fill="#bde4e7" d="M-80 307Q62 268 208 294T450 304Q609 272 815 301T1075 305Q1207 273 1520 303V390H-80Z"/>
    <path fill="#fffdf6" d="M-60 307Q57 331 212 316T498 325Q677 360 807 324T1104 329Q1296 351 1500 306V377H-60Z"/>

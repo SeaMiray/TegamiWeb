@@ -4,6 +4,7 @@ import {mkdir} from 'node:fs/promises'
 const out='public/motion'
 await mkdir(out,{recursive:true})
 const sets={
+  hello:[[20,344]],
   plane:[[16,404],[16,404],[16,404]],
   fly:[[12,720],[12,628],[12,492],[16,344]],
   shop:[[16,464],[16,464]],

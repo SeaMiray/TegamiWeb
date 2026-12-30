@@ -6,7 +6,7 @@
 
 `main` へのプッシュ時に [GitHub Actions](.github/workflows/pages.yml) が依存関係の復元、型チェック、ビルド、GitHub Pages へのデプロイを行います。配信対象は `dist/` のみです。公開先のパスは `actions/configure-pages` の出力で設定します。現在は仮の料金・制作事例を含むため、検索エンジン向けに noindex を維持しています。
 
-**第4稿の確認**　[本番ビルドのローカルプレビュー](http://127.0.0.1:4322/)　／　[編集用サーバー](http://127.0.0.1:4321/)
+**ローカルで確認**　[本番ビルドのローカルプレビュー](http://127.0.0.1:4322/)　／　[編集用サーバー](http://127.0.0.1:4321/)
 
 [PC](docs/desktop.png)　[スマートフォン](docs/mobile.png)　[ノートPC](docs/laptop.png)　[タブレット](docs/tablet.png)　[PC全体](docs/desktop-full.jpg)　[スマートフォン全体](docs/mobile-full.jpg)
 
@@ -18,7 +18,7 @@
 | 配達鳥の着地 | [屋根の上](docs/landing-1440.png) | [同左](docs/landing-390.png) |
 | 夜の港町 | [郵便飛行機](docs/port-1440.png) | [同左](docs/port-390.png) |
 | 手紙と切手 | [降下中](docs/chute-1440.png) | [料金表](docs/stamps-390.png) |
-| スクロールの全体像 | [PC動画](docs/scroll.mp4) | [スマホ動画](docs/scroll-mobile.mp4) |
+| 第4稿のスクロール | [PC動画](docs/scroll.mp4) | [スマホ動画](docs/scroll-mobile.mp4) |
 | 料金の比較 | [料金一覧](docs/price-desktop.png) | [同左](docs/price-mobile.png) |
 | 相談用の便箋 | [連絡先と下書き](docs/contact-desktop.png) | [同左](docs/contact-mobile.png) |
 
@@ -43,7 +43,7 @@ npm.cmd run preview -- --host 127.0.0.1 --port 4322
 ## まず触ってみるところ
 
 1. 配達鳥をクリックまたはタップすると、あいさつして羽ばたきます。右下の一時停止ボタンでサイトの装飾モーションを止められます。
-2. ゆっくり下にスクロールすると、配達鳥が店の屋根に降ります。着地した鳥を押すと、小さく跳ねます。坂を走る郵便車や、制作の流れにある赤いポストも、上下のスクロールに合わせて動きます。
+2. ゆっくり下にスクロールすると、配達鳥が店の屋根に降ります。着地するとポッポが黒猫に片翼を振ります。鳥を押すともう一度あいさつします。坂を走る郵便車や、制作の流れにある赤いポストも、上下のスクロールに合わせて動きます。
 3. 制作事例は左右の矢印、指のスワイプで切り替え、画像を選ぶと拡大できます。Esc で戻れます。
    下にスクロールすると、制作事例の紺色が港の夜空へと続きます。飛行機が落とした手紙は料金表の脇を降り、診断欄からポストまで移動します。
 4. [料金診断](http://127.0.0.1:4322/#simulator) は3問です。条件を満たす最小のプランと理由を表示し、上限を超えると金額を表示せず個別相談に案内します。回答を戻して比較できます。
@@ -75,6 +75,7 @@ npm.cmd run screens
 node art/sections.mjs
 node art/scroll.mjs
 node art/passage.mjs
+node art/greeting.mjs
 ```
 
 スクリーンショットは `docs/` に保存されます。実行時の検証記録は [docs/review.md](docs/review.md) を参照してください。日本語は掲載文の文字を収録した WOFF2 を優先し、追加文字は Fontsource の分割ファイルで補います。大量に文章を変えた場合は `npm.cmd run fonts` で再圧縮できます。フォント原本がキャッシュにない場合だけ Google Fonts の公開リポジトリから取得します。通常のビルドでは取得しません。

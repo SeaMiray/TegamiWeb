@@ -64,6 +64,33 @@
   html.moving .route:before{left:10px}
  }
 }
+.street .cat{position:absolute;inset:0;width:100%;height:auto;pointer-events:none}
+.reflection{opacity:.74}
+@media(prefers-reduced-motion:no-preference){
+ html.moving .street .cat{transform:translateY(var(--front,0px));opacity:var(--inked,1)}
+ html.moving .cat .ears{transform-origin:16px 13px}
+ html.moving .cat .tail{transform-origin:6px 28px}
+ html.moving .waving .ears{animation:look-up .94s ease-in-out}
+ html.moving .waving .tail{animation:tail-swish .47s ease-in-out 2}
+ html.moving .reflection path{transform-box:fill-box;transform-origin:center;animation:ripple 2.6s ease-in-out infinite alternate}
+ html.moving .swell{animation:rock 3.9s ease-in-out infinite}
+ html.moving .wake{animation:ripple 2.4s ease-in-out infinite alternate}
+ html.moving .lamp-glow{animation:warm-light 4.5s ease-in-out infinite alternate}
+ html.moving .stars circle:nth-child(3n){animation:starlight 3.2s ease infinite alternate}
+ html.moving .stars circle:nth-child(4n){animation:starlight 2.7s -2s ease infinite alternate}
+}
+@keyframes look-up{
+ 0%,100%{transform:none}
+ 36%,66%{transform:translateY(-2px) rotate(17deg)}
+}
+@keyframes tail-swish{50%{transform:rotate(41deg)}}
+@keyframes ripple{
+ from{transform:translateX(-5px) scaleX(.79);opacity:.35}
+ to{transform:translateX(6px) scaleX(1.08);opacity:.92}
+}
+@keyframes rock{0%,100%{transform:translateY(1px) rotate(-3deg)}50%{transform:translateY(-3px) rotate(3deg)}}
+@keyframes warm-light{from{opacity:.5}to{opacity:1}}
+@keyframes starlight{from{opacity:.32}to{opacity:1}}
 @media print{
  .pilot,.assembly,.delivery canvas{display:none}
  .bird picture,.delivery img,.shop{visibility:visible!important}

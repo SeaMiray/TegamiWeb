@@ -36,14 +36,14 @@ node art/pack.mjs
 ## スクロール用の立体アニメーション
 
 ```powershell
-& $blender -b -t 3 -P art/choreography.py -- fly shop post
+& $blender -b -t 3 -P art/choreography.py -- fly hello shop post
 & $blender -b -t 3 -P art/airmail.py -- full
 node art/atlas.mjs
 ```
 
 [動きの原稿](choreography.py) で鳥の翼、足、顔、店舗の屋根とひさし、手紙とポストを動かします。studio.py から形状、材質、照明を読み込みます。店舗だけを変更する場合は、choreography.py の引数に `-- shop` を指定し、`node art/atlas.mjs shop` で変換します。[飛行機の原稿](airmail.py) だけを変更した場合は2行目と `node art/atlas.mjs plane` を実行します。24枚目の姿勢を編集用の .blend として保存します。
 
-出力は .research/animation 内の透過 PNG です。配達鳥52枚、店舗32枚、郵便飛行機48枚、投函44枚を [変換スクリプト](atlas.mjs) が4列の WebP にまとめます。飛行の前半24枚にはスマートフォン向けの小さな画像も用意しました。画像は public/motion に同梱しています。フレーム数や区切りを変える場合は [再生処理](../src/journey.ts) も合わせて変更します。
+出力は .research/animation 内の透過 PNG です。配達鳥の飛行52枚と挨拶20枚、店舗32枚、郵便飛行機48枚、投函44枚を [変換スクリプト](atlas.mjs) が4列の WebP にまとめます。飛行の前半24枚にはスマートフォン向けの小さな画像も用意しました。画像は public/motion に同梱しています。フレーム数や区切りを変える場合は [再生処理](../src/journey.ts) も合わせて変更します。
 
 確認用動画は 4322 番のプレビューを起動し、FFmpeg を PATH または環境変数 FFMPEG に設定してから `node art/film.mjs` と `node art/film.mjs phone` で再収録できます。冒頭から相談欄までを続けてスクロールした約26秒の確認動画です。動画ファイルはサイトには読み込まれません。
 

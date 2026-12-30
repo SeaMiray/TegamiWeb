@@ -106,9 +106,7 @@ get('.bird').onclick=()=>{
  bubble.textContent=['お手紙です！','ポッポといいます。','もう一周、行ってきます！'][count++%3]
  clearTimeout(timer)
  timer=window.setTimeout(()=>bubble.textContent='',2100)
- if(bird.classList.contains('landed')&&!reduced()){
-   get('.pilot').animate([{transform:'none'},{transform:'translateY(-14%) rotate(-6deg)'},{transform:'translateY(0) scaleY(.96)'},{transform:'none'}],{duration:490,easing:'ease-in-out'})
- }else void flap(2)
+ if(!bird.classList.contains('landed'))void flap(2)
 }
 const message=get<HTMLTextAreaElement>('#message'),copy=get<HTMLButtonElement>('#copy'),notice=get('#notice')
 const info=notice.innerText
