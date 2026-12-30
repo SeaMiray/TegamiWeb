@@ -9,6 +9,7 @@ try {
     await page.goto(process.env.URL || 'http://127.0.0.1:4322/')
     await page.evaluate(()=>document.fonts.ready)
     for(const [id,target] of [['service','.studio'],['price','.price-title'],['contact','#contact']]){
+      if(id==='contact')await page.setViewportSize({width,height:width<800?1170:1090})
       await page.locator(target).evaluate(el=>window.scrollTo({top:el.getBoundingClientRect().top+scrollY-(innerWidth<800?78:125),behavior:'instant'}))
       await page.evaluate(()=>Promise.race([
         Promise.all([...document.images].filter(img=>img.src && img.offsetWidth && img.getBoundingClientRect().top<innerHeight).map(img=>img.decode().catch(()=>null))),

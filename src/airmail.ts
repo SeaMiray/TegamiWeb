@@ -87,25 +87,29 @@ export function mailRun(){
    // Open the envelope alongside the terms. Cross only in the space between sections.
    const end=agreement.top+agreement.h
    const handoff=handoffAt(data,h)
-   const exit=Math.min(handoff-150,end-.53*h)
+   // Budget enough scroll for the full width of the crossing, even on a tablet.
+   const crossing=mobile?Math.min(h*.48,265+w*.24):Math.min(465,h*.47)
+   const exit=Math.max(finish+100,Math.min(handoff-crossing,end-.53*h))
    const reading=clamp((y-finish)/Math.max(1,exit-finish))
-   const z=smooth(exit,handoff,y)
+   const z=clamp((y-exit)/(handoff-exit))
    if(y>finish){
      const margin=Math.min(gutter*1.44,left*1.84)
-     const tuck=mobile?left:data.sideEdge*.56
-     const travel=mobile?smooth(.16,.88,z):smooth(.73,1,z)
-     x=mix(mix(left,tuck,smooth(0,.22,z)),dest.x,travel)
-     cy=mix(laneEnd,end,reading)
+     const tuck=mobile?left:Math.max(44,data.sideEdge*.65)
+     const travel=mobile?smooth(.06,.96,z):smooth(.55,.99,z)
+     x=mix(mix(left,tuck,smooth(0,.35,z)),dest.x,travel)
+     cy=mix(laneEnd,end,reading)+32*smooth(.86,1,reading)
      if(mobile){
-       cy+=45*smooth(0,.18,z)
-       cy=mix(cy,dest.y,smooth(.80,1,z))
+       // Keep the arc inside the aisle below the last line of the agreement.
+       cy+=23*Math.sin(Math.PI*z)
+       cy=mix(cy,dest.y,smooth(.69,1,z))
      }else{
-       cy=mix(cy,dest.y,smooth(.08,.77,z))
+       cy=mix(cy,dest.y,smooth(.04,.68,z))+Math.sin(Math.PI*travel)*13
      }
      const paperSize=mix(letter,margin,smooth(0,.20,reading))
-     const approach=mix(paperSize,Math.min(82,tuck*1.63),smooth(0,.20,z))
-     size=mix(approach,dest.w,smooth(.72,1,z))
-     tilt=mix(9,-6,smooth(0,.29,reading))+Math.sin(reading*Math.PI*2)*5+8*z+12*Math.sin(2*Math.PI*z)
+     const approach=mix(paperSize,Math.min(98,tuck*1.8),smooth(0,.37,z))
+     size=mix(approach,dest.w,smooth(mobile ? .4 : .61,1,z))
+     tilt=mix(9,-6,smooth(0,.29,reading))+Math.sin(reading*Math.PI*2)*5
+       +12*smooth(.83,1,reading)-6*smooth(.45,1,z)+11*Math.sin(2*Math.PI*z)
    }
    const waiting=z<1&&postProgress===0
    box.classList.toggle('waiting',waiting)

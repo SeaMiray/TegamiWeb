@@ -62,7 +62,7 @@ npm.cmd run preview -- --host 127.0.0.1 --port 4322
 | 料金・内容 | [src/data.ts](src/data.ts) の `plan` に月額 `monthly`、初期費用 `initial`、最大ページ数 `pages`、月の更新回数 `updates`、最低契約月数 `months` を指定します。料金ページ、FAQ、特商法表記の共通条件は `terms` にあります。 |
 | お問い合わせ・法務 | `src/data.ts` の `mail`、`channels`、`draft` が窓口と相談文です。フッターは [Foot.astro](src/components/Foot.astro)、法務ページは [privacy.astro](src/pages/privacy.astro) と [law.astro](src/pages/law.astro) です。 |
 | 制作事例 | `public/images/` に横長の WebP を置き、`src/data.ts` の `works` にタイトル、業種、拡張子を除いたファイル名、代替テキスト、解説を登録します。許諾済みの実案件は `concept: false` で画像をそのまま掲載できます。例示用の文字組みは [Works.astro](src/components/Works.astro) にあります。 |
-| 流れ・FAQ | `src/data.ts` の `flow` と `questions` に見出しと本文をまとめました。 |
+| 流れ・FAQ | `src/data.ts` の `flow` と `questionGroups` に見出しと本文をまとめました。ステップの封筒と紙飛行機の動きは [src/return.ts](src/return.ts) にあります。 |
 | サービス・便箋 | [Service.astro](src/components/Service.astro) に挨拶と店舗、[Channels.astro](src/components/Channels.astro) に窓口、[Postmark.astro](src/components/Postmark.astro) に消印があります。[src/client.ts](src/client.ts) が動きの設定や下書きを制御します。 |
 | スクロール | [src/journey.ts](src/journey.ts) が進捗と座標を計算し、[src/motion.css](src/motion.css) を通して動かします。街道と郵便車は [Road.astro](src/components/Road.astro) で描きました。港は [Harbor.astro](src/components/Harbor.astro)、切手は [Price.astro](src/components/Price.astro)、雲と紙飛行機は [Return.astro](src/components/Return.astro) にあります。飛行機と手紙の経路は [src/airmail.ts](src/airmail.ts)、見た目は [src/passage.css](src/passage.css) で調整できます。 |
 | SNS の共有画像 | [art/share.mjs](art/share.mjs) にある見出しと屋号を編集し、`node art/share.mjs` で [共有画像](public/share.jpg) を更新します。独自ドメインへ移行する場合はビルド変数 `SITE_URL` に新しい公開先を指定します。 |

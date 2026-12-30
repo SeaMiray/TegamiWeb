@@ -48,11 +48,13 @@ node art/atlas.mjs
 [封筒と配達鳥](delivery.py) は同じスタジオで別途レンダリングします。契約条件のスクロールに合わせて封筒を開き、40枚目で封をします。配達鳥32枚のうち20枚目まで鳥が手紙を持ち、21枚目からサイト側で手紙を切手の位置へ移動します。
 
 ```powershell
-& $blender -b -t 3 --python-exit-code 1 -P art/delivery.py -- paper courier
-node art/atlas.mjs paper courier
+& $blender -b -t 3 --python-exit-code 1 -P art/delivery.py -- paper courier listen bow
+node art/atlas.mjs paper courier listen bow
 ```
 
-4322 番のプレビューを起動し、`npm.cmd run qa:delivery` でアンカー移動時の画像表示、手紙と文字やボタンの重なり、FAQ、下書きと視差効果の軽減設定を確認できます。
+質問を開くときの首かしげ（listen）と配達後のお辞儀（bow）は、それぞれ16コマです。配達鳥の最初と最後の姿勢から始まり、同じ姿勢に戻ります。変更した動作の名前だけを上の2つのコマンドに指定して、個別に再生成できます。
+
+4322 番のプレビューを起動し、`npm.cmd run qa:delivery` でアンカー移動時の画像表示、手紙と文字やボタンの重なり、紙飛行機への変化と逆再生、FAQ、下書きと視差効果の軽減設定を確認できます。
 
 確認用動画は 4322 番のプレビューを起動し、FFmpeg を PATH または環境変数 FFMPEG に設定してから `node art/film.mjs` と `node art/film.mjs phone` で再収録できます。冒頭から相談欄までを続けてスクロールした約26秒の確認動画です。動画ファイルはサイトには読み込まれません。
 

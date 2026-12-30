@@ -1,5 +1,5 @@
 ---
-import {questions} from '../data'
+import {questionGroups} from '../data'
 import '../tokens.css'
 ---
 <!-- Lucian UX/UI Prompt #424 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#424 -->
@@ -26,7 +26,16 @@ import '../tokens.css'
 .u424-it.open .u424-a p{opacity:1;transform:none;transition:opacity .35s var(--ux-ease) .1s,transform .5s cubic-bezier(.3,1.4,.5,1) .08s}
 @media (prefers-reduced-motion:reduce){.u424-a,.u424-a p,.u424-pm::before,.u424-pm::after{transition:none!important}}
 
-.u424{width:100%;height:auto;--ux-ink:var(--ink);--ux-ink-2:var(--ink);--ux-accent:#236698;--ux-surface-2:var(--cloud);--ux-line:#11274121;font-family:inherit;word-break:normal}
+.u424{width:100%;height:auto;display:block;--ux-ink:var(--ink);--ux-ink-2:var(--ink);--ux-accent:#236698;--ux-surface-2:var(--cloud);--ux-line:#11274121;font-family:inherit;word-break:normal}
+.topic+.topic{margin-top:42px}
+.topic h3{display:flex;align-items:center;gap:14px;margin-bottom:14px;font-size:clamp(19px,1.55vw,24px)}
+.topic h3 svg{width:34px;transform:rotate(-9deg);flex:none}
+.topic:nth-child(2) svg{rotate:13deg}
+@media(max-width:900px){
+ .topic+.topic{margin-top:24px}
+ .topic h3{min-height:76px;gap:10px;font-size:clamp(17px,4.6vw,21px);margin:0}
+ .topic h3 svg{width:28px}
+}
 .u424-ls{width:100%;padding:0;background:transparent;box-shadow:none;border-block:1px solid #11274138;border-radius:0}
 .u424-q{height:auto;min-height:76px;font-size:clamp(15px,1.4vw,18px);letter-spacing:.02em;font-weight:700;line-height:1.65}
 .u424-q::before{content:'Q';font:700 23px Outfit Variable,sans-serif;color:var(--red)}
@@ -39,9 +48,20 @@ import '../tokens.css'
 }
 </style>
 <div class="ux u424">
-  <ul class="u424-ls">
+ {questionGroups.map(({title,items:questions},i)=>
+  <section class="topic">
+   <h3>
+    <svg viewBox="0 0 40 40" fill="none" stroke="#163450" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+     {i===0?<><path d="M4 9h32v23H4z" fill="#cdeeff"/><path d="M4 9l16 13L36 9" fill="#fff"/><path d="M20 28C7 20 16 15 20 20C24 15 33 20 20 28Z" fill="#e54a32" stroke="none"/></>:
+      i===1?<><path d="M6 4h28v32H6z" fill="#ffdf9d" stroke-dasharray="4 1"/><circle cx="23" cy="14" r="5" fill="#f66f48"/><path d="M9 30l7-13 6 8 4-4 5 9Z" fill="#6fb8ac"/></>:
+      <><path d="M9 6h22v29H9Z" fill="#fff"/><path d="M14 13h12m-12 6h9m-9 6h5"/><circle cx="29" cy="29" r="7" fill="#e54a32"/><path d="m26 29 2 2 4-4" stroke="white"/></>}
+    </svg>
+    {title}
+   </h3>
+   <ul class="u424-ls">
     {questions.map(([q,a])=><li class="u424-it"><button class="u424-q" type="button" aria-expanded="false"><span>{q}</span><i class="u424-pm" aria-hidden="true"></i></button><div class="u424-a" role="region"><div><p>{a}</p></div></div></li>)}
-  </ul>
+   </ul>
+  </section>)}
 </div>
 <script is:inline>
 (function () {
@@ -55,7 +75,27 @@ import '../tokens.css'
     qs[i].setAttribute('aria-controls', a.id); a.setAttribute('aria-labelledby', qs[i].id);
     a.inert = true;
   });
+  var release = function () {};
   function toggle(i) {
+    release();
+    var previous = its.findIndex(function(it){return it.classList.contains('open')});
+    var button = qs[i];
+    var inset = document.querySelector('header').getBoundingClientRect().bottom + 12;
+    // A collapsing answer above the tapped question can pull it behind the header.
+    // Compensate for the collapse only, never for the reader's own scrolling.
+    if (previous >= 0 && previous < i) {
+      var closing = its[previous].querySelector('.u424-a');
+      var height = closing.offsetHeight;
+      var observer = new ResizeObserver(function(){
+        var diff = height - closing.offsetHeight;
+        height = closing.offsetHeight;
+        var hidden = inset - button.getBoundingClientRect().top;
+        if (diff > 0 && hidden > 0) window.scrollBy({top:-Math.min(diff,hidden),behavior:'instant'});
+        if (!height) observer.disconnect();
+      });
+      observer.observe(closing);
+      release = function(){ observer.disconnect() };
+    }
     its.forEach(function (it, k) {
       var v = k === i && !it.classList.contains('open');
       it.classList.toggle('open', v);

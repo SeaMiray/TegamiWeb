@@ -50,13 +50,15 @@ def stationery():
             page.scale=(max(.001,ease(0,.33,u)),)*3
         yield i,2.38,0,.055
 
-def courier():
+def courier(action='flight'):
     base=bird()
     head=b.data.objects['Face']
     note=b.data.objects['Love letter']
     eyes=[o for o in head.children if o.name.startswith('Eye') or (o.type=='MESH' and o.active_material==glint)]
     defaults=[(e,e.scale.y,e.location.y) for e in eyes]
-    for i in range(1,33):
+    # Begin and end each gesture in the corresponding in-flight pose.
+    for frame in range(1,33 if action=='flight' else 17):
+        i=frame if action=='flight' else (1 if action=='listen' else 32)
         t=(i-1)/31
         beat=sin(t*pi*2.6)**2
         reach=ease(10,20,i)*(1-ease(21,32,i))
@@ -65,6 +67,19 @@ def courier():
         base.rotation_euler=xyz(-6+8*bank,-29-13*reach,10-12*reach+4*sin(t*4*pi))
         base.location.y=-.02+.11*beat-.12*reach
         head.rotation_euler=xyz(1+13*reach,1-9*reach,-16+9*reach)
+        if action!='flight':
+            phase=frame/17
+            nod=sin(pi*ease(0,1,phase))
+            blink=sin(pi*ease(.25,.58,phase))**2
+            if action=='listen':
+                head.rotation_euler=xyz(1+4*nod,1+10*nod,-16+21*nod)
+                base.location.y+=.085*nod
+                beat+=.15*nod
+            else:
+                head.rotation_euler=xyz(1+18*nod,1-6*nod,-16+9*nod)
+                base.rotation_euler.x+=rad(9*nod)
+                base.location.y-=.135*nod
+                beat-=.30*nod
         for e,h,y in defaults:
             e.scale.y=h*(1-.96*blink)
             e.location.y=.038+(y-.038)*(1-.96*blink)
@@ -74,9 +89,9 @@ def courier():
             feet=b.data.objects['Feet' if j<0 else 'Feet.001']
             feet.rotation_euler=xyz(24+24*beat,0,j*(9-6*reach))
         for obj in note.children_recursive:obj.hide_render=i>20
-        yield i,5.57,.13,.19
+        yield frame,5.57,.13,.19
 
-for name,build in [('paper',stationery),('courier',courier)]:
+for name,build in [('paper',stationery),('courier',courier),('listen',lambda:courier('listen')),('bow',lambda:courier('bow'))]:
     if name not in args:continue
     scene.cycles.samples=5
     scene.cycles.max_bounces=3

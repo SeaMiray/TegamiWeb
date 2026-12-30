@@ -131,6 +131,8 @@ consultation.addEventListener('click',()=>{
  }
 })
 message.addEventListener('input',update)
+// History traversal can restore textarea values after the initial script runs.
+window.addEventListener('pageshow',()=>requestAnimationFrame(update))
 update()
 copy.onclick=async()=>{
  try{

@@ -122,6 +122,7 @@ ol h3{margin:7px 0 12px}
 .invitation h2{font-size:clamp(31px,3.2vw,48px);margin-bottom:22px}
 .invitation p{font-size:clamp(14px,1.15vw,17px)}
 .channels{margin-top:18px;font-size:14px!important;color:#2b5272}
+.send-guide{margin:clamp(36px,4vw,60px) auto 0;width:88%;text-align:center;line-height:1.75;font-size:clamp(14px,1.13vw,17px);text-wrap:balance}
 .draft{background:var(--cream);padding:clamp(28px,3.6vw,62px);box-shadow:2px 9px 0 -4px #f6efe0,2px 10px 0 -4px #e6dcc7,0 16px 32px #38577922;position:relative;transform:rotate(1.3deg);transition:transform .42s;border-radius:3px}
 .draft:focus-within{transform:rotate(0)}
 .draft:before,.draft:after{content:'';position:absolute;left:0;right:0;height:8px;background:repeating-linear-gradient(-55deg,#de4936 0 12px,transparent 12px 22px,#427caa 22px 34px,transparent 34px 44px)}
@@ -142,6 +143,7 @@ textarea::placeholder{color:#62748a}
  .correspondence{display:block;max-width:570px}
  .foot-bird{margin:0 auto;width:clamp(96px,17svh,168px)}
  #contact{padding:28px 0 44px}
+ .send-guide{margin-top:30px;font-size:14px}
  .channels{margin-top:8px;line-height:1.6}
  .invitation .channels{text-wrap:balance}
  .invitation{text-align:center;margin-bottom:22px}
@@ -159,6 +161,7 @@ textarea::placeholder{color:#62748a}
  .draft{padding:22px 6% 26px}
  .address{margin-bottom:10px}
  textarea{margin-bottom:14px;height:9.4em}
+ @supports(field-sizing:content){textarea{field-sizing:content;height:auto;min-height:9.4em;max-height:18.8em}}
  .invitation .channels{font-size:13px!important;text-wrap:balance}
  .invitation h2{max-width:77%;margin-inline:auto}
  @media(max-height:730px){

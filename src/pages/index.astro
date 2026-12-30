@@ -93,7 +93,7 @@ const site=new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/'), Astro.site!)
     <svg class="rays" viewBox="0 0 90 80" fill="currentColor" aria-hidden="true"><path d="M64 42Q48 8 52 7q6-4 12 15l4 17q1 6-4 3M43 58Q9 46 9 37q1-4 10 0l27 17q3 5-3 4M41 75q-12 5-22 3-6-4 4-7l17-1q7 2 1 5"/></svg>
    </div>
    <div class="offer">
-    <p>初期費用<strong>{yen(plan.initial)}</strong>円、月額<strong>{yen(plan.monthly)}</strong>円（税込）のワンプラン。<br/>公開後の更新は、メールやLINE一本で頼めます。</p>
+    <p>初期費用<strong>{yen(plan.initial)}</strong>円、月額<strong>{yen(plan.monthly)}</strong>円（税込）。<br/>公開後の更新も、メールやLINEでお気軽に。</p>
     <div class="actions"><a class="btn red" href="#price">料金プランを見る<svg class="ico"><use href="#arrow"/></svg></a><a href="#works" class="btn white">制作事例を見る<svg class="ico"><use href="#arrow"/></svg></a></div>
    </div>
   </div>
@@ -149,7 +149,7 @@ const site=new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/'), Astro.site!)
     <div class="foot-bird"><img src="./images/poppo-sm.webp" alt="" width="320" height="320" loading="lazy"/></div>
     <h2>どんなページを<br/>つくりましょうか。</h2>
 
-    <p class="channels">下書きをコピーして、お好きな窓口に貼り付けてお送りください。</p>
+    <p class="channels">まだ内容が決まっていなくても大丈夫です。<br/>お店やお仕事のことを聞かせてください。</p>
    </div>
    <div class="draft">
     <div class="address"><label for="message">{brand.name}さんへ</label>
@@ -163,6 +163,7 @@ const site=new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/'), Astro.site!)
     </div>
    </div>
   </div>
+  <p class="send-guide">下書きをコピーしたら、<wbr/>お好きな窓口に貼り付けてお送りください。</p>
   <Channels/>
  </section>
  </div>
