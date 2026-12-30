@@ -7,18 +7,18 @@ export const nav = [
 
 export const plans = [
   { name: 'LIGHT', monthly: 4980, initial: 0, pages: 1, updates: 1,
-    original: false, motion: '基本的なアニメーション', for: 'お店の地図と営業案内に' },
+    original: false, motion: '写真がふわっと現れる演出', for: 'お店の地図と営業案内に' },
   { name: 'STANDARD', monthly: 8800, initial: 0, pages: 5, updates: 2,
-    original: true, motion: '標準的なアニメーション', for: 'メニューやスタッフの紹介に' },
+    original: true, motion: '写真と見出しが順に現れる演出', for: 'メニューやスタッフの紹介に' },
   { name: 'PREMIUM', monthly: 14800, initial: 0, pages: 10, updates: 4,
-    original: true, motion: 'リッチなアニメーション', for: '作品をじっくり見せたい方に' }
+    original: true, motion: 'スクロールに合わせて動く3D演出', for: '作品をじっくり見せたい方に' }
 ]
 export type Plan = typeof plans[number]
 export const yen = (n:number) => n.toLocaleString('ja-JP')
 export const features = (p:Plan) => [
   p.pages === 1 ? '1ページ構成' : p.pages+'ページまで',
   '月'+p.updates+'回の更新対応', 'スマートフォン対応', '基本の検索対策（SEO）',
-  ...(p.original ? ['オリジナルデザイン'] : []), p.motion
+  ...(p.original ? ['オリジナルデザイン'] : []), '演出例：'+p.motion
 ]
 export type Work = {title:string; category:string; file:string; alt:string; description:string; concept:boolean}
 export const works:Work[] = [
@@ -31,7 +31,7 @@ export const works:Work[] = [
 ]
 export const flow = [
  ['お問い合わせ・ご相談','まずは、ホームページを作りたいと思ったきっかけをお聞かせください。'],
- ['ヒアリング','ご予算やご希望を伺い、ページ構成と費用をご提案します。'],
+ ['ヒアリング','載せたい内容を伺い、ページ構成と費用、公開までの日程をご提案します。'],
  ['写真や文章の共有','お手元の写真や資料をもとに、載せる内容を整理します。'],
  ['デザイン・制作','写真や文字を組み合わせ、スマホでも見やすいページに仕上げます。'],
  ['初稿の確認・修正','実際にページを開いて、気になるところをお知らせください。'],
@@ -40,7 +40,7 @@ export const flow = [
 export const questions = [
  ['知識がなくても頼めますか？','はい。たとえば、お客さまからよく電話で聞かれることはありますか？ その答えをページに載せるところから始められます。'],
  ['写真や原稿はいつ必要ですか？','ご相談の時点では不要です。掲載内容が決まったら、必要なものと準備の時期をお伝えします。'],
- ['制作にはどのくらいかかりますか？','ページ数や素材の準備状況によって変わります。ご希望の公開日を伺い、日程の目安をお伝えします。'],
+ ['制作にはどのくらいかかりますか？','開店日など、間に合わせたい日をお知らせください。ページ数と写真・原稿の準備状況を伺い、初稿と公開の予定日をお見積もり時にお伝えします。'],
  ['更新はどう頼めばいいですか？','「アクセスのページの地図を、添付したものに替えてください」のようにメールでお知らせください。月の更新回数はプランごとに異なります。'],
  ['どんな業種に対応していますか？','飲食店や美容室、個人のクリエイターから企業まで、幅広くご相談いただけます。サービスの紹介に特化した縦長のページ（LP）も制作します。'],
  ['今のドメインは使えますか？','ご利用中のホームページのアドレスと、管理会社がわかればお知らせください。引き継ぎの可否や費用を確認してご案内します。'],

@@ -32,6 +32,11 @@ import '../tokens.css'
 .u424-q::before{content:'Q';font:700 23px Outfit Variable,sans-serif;color:var(--red)}
 .u424-a p{font-size:16px;line-height:1.95;padding:0 7% 22px 46px}
 @media(max-width:650px){.u424-q{padding:16px 6px;gap:9px}.u424-a p{padding:0 10px 18px;font-size:14px}}
+.u424-it.open .u424-q::before{color:#306994}
+@media(prefers-reduced-motion:no-preference){
+ :global(.moving) .u424-it.open .u424-q::before{animation:turn-label .45s var(--ease)}
+ @keyframes turn-label{40%{transform:translateY(-3px) rotate(-16deg)}}
+}
 </style>
 <div class="ux u424">
   <ul class="u424-ls">

@@ -117,7 +117,8 @@ ol h3{margin:7px 0 12px}
 #contact{background:var(--sky);padding:clamp(70px,8vw,133px) 0;position:relative}
 #contact:before{content:'';position:absolute;top:-1px;width:100%;height:14px;background:radial-gradient(circle at 50% 0,var(--cream) 7px,transparent 8px) left top/25px 100% repeat-x}
 .correspondence{display:grid;grid-template-columns:40% 54%;gap:6%;align-items:center}
-.foot-bird{margin:-11% 0 0 1%;animation:flight 6s ease-in-out infinite;width:54%}
+.foot-bird{margin:-11% 0 0 1%;aspect-ratio:1;width:54%}
+.foot-bird img{animation:flight 6s ease-in-out infinite}
 .invitation h2{font-size:clamp(31px,3.2vw,48px);margin-bottom:22px}
 .invitation p{font-size:clamp(14px,1.15vw,17px)}
 .channels{margin-top:18px;font-size:14px!important;color:#2b5272}
@@ -139,9 +140,12 @@ textarea::placeholder{color:#62748a}
 #notice{font-size:13px;line-height:1.7;white-space:pre-line}
 @media(max-width:900px){
  .correspondence{display:block;max-width:570px}
- .foot-bird{margin:-34px auto 0;width:190px}
- .invitation{text-align:center;margin-bottom:36px}
- .invitation h2{margin-bottom:18px}
+ .foot-bird{margin:0 auto;width:clamp(96px,17svh,168px)}
+ #contact{padding:28px 0 44px}
+ .channels{margin-top:8px;line-height:1.6}
+ .invitation .channels{text-wrap:balance}
+ .invitation{text-align:center;margin-bottom:22px}
+ .invitation h2{margin-bottom:8px;font-size:clamp(24px,6.8vw,31px)}
  .invitation p{font-size:15px}
  .draft{padding:30px 7%;rotate:0deg;transform:none}
  textarea{font-size:16px;line-height:2.35;margin-bottom:24px}
@@ -151,8 +155,21 @@ textarea::placeholder{color:#62748a}
  #notice{font-size:12px}
 }
 @media(max-width:490px){
- .draft-foot{flex-direction:column-reverse;text-align:center}
+ .draft-foot{flex-direction:column;text-align:center;gap:9px}
+ .draft{padding:22px 6% 26px}
+ .address{margin-bottom:10px}
+ textarea{margin-bottom:14px;height:9.4em}
+ .invitation .channels{font-size:13px!important;text-wrap:balance}
+ .invitation h2{max-width:77%;margin-inline:auto}
+ @media(max-height:730px){
+  .invitation{display:grid;grid-template-columns:36% 64%;align-items:center;margin-bottom:14px}
+  .foot-bird{width:min(25vw,104px);margin-left:0}
+  .invitation h2{font-size:clamp(18px,5.5vw,25px);max-width:none;text-align:left;margin:0}
+  .channels{grid-column:1/-1}
+  #copy{min-height:46px}
+ }
  #notice br{display:none}
+ @media(max-width:365px){#notice{font-size:11.5px;letter-spacing:0}textarea{padding:0}}
  #copy{width:100%}
  .invitation p{font-size:14px}
  .address label{font-size:clamp(13px,4vw,16px)}

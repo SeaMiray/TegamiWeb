@@ -48,10 +48,10 @@ npm.cmd run preview -- --host 127.0.0.1 --port 4322
 
 1. 配達鳥をクリックまたはタップすると、あいさつして羽ばたきます。右下の一時停止ボタンでサイトの装飾モーションを止められます。
 2. ゆっくり下にスクロールすると、配達鳥が店の屋根に降ります。着地するとポッポが黒猫に片翼を振ります。鳥を押すともう一度あいさつします。坂を走る郵便車や、制作の流れにある赤いポストも、上下のスクロールに合わせて動きます。
-3. 制作事例は左右の矢印、指のスワイプで切り替え、画像を選ぶと拡大できます。Esc で戻れます。
+3. 制作事例は左右の矢印、指のスワイプで切り替え、画像を選ぶと拡大できます。「PC」「スマホ」で同じ事例のレイアウトを切り替えられます。Esc で戻れます。
    下にスクロールすると、制作事例の紺色が港の夜空へと続きます。飛行機が落とした手紙は料金表の脇を降り、診断欄からポストまで移動します。
-4. [料金診断](http://127.0.0.1:4322/#simulator) は3問です。条件を満たす最小のプランと理由を表示し、上限を超えると金額を表示せず個別相談に案内します。回答を戻して比較できます。
-5. 「この内容で相談する」で相談欄に条件を引き継げます。本人がコピーできる下書きのみで、外部送信・自動保存はしません。
+4. [料金診断](http://127.0.0.1:4322/#simulator) は3問です。条件を満たす最小のプランと理由を表示し、上限を超えると金額を表示せず個別相談に案内します。回答するたびに封筒に紙が入り、3問目でハートの封が付きます。回答を戻して比較できます。下へ進むと手紙が赤いポストに入ります。
+5. FAQ の下まで進むとポッポが戻り、手紙を便箋の切手に届けます。「この内容で相談する」で相談欄に条件を引き継げます。本人がコピーできる下書きのみで、外部送信・自動保存はしません。
 
 ## 更新する場所
 
@@ -65,6 +65,7 @@ npm.cmd run preview -- --host 127.0.0.1 --port 4322
 | 流れ・FAQ | `src/data.ts` の `flow` と `questions` に見出しと本文をまとめました。 |
 | 本文・窓口 | [Service.astro](src/components/Service.astro) に挨拶と店舗、[src/pages/index.astro](src/pages/index.astro) に連絡方法、[Postmark.astro](src/components/Postmark.astro) に消印があります。街並みと猫は public の street.svg と pavement.svg です。[src/client.ts](src/client.ts) が動きの設定や下書きを制御します。 |
 | スクロール | [src/journey.ts](src/journey.ts) が進捗と座標を計算し、[src/motion.css](src/motion.css) を通して動かします。街道と郵便車は [Road.astro](src/components/Road.astro) で描きました。港は [Harbor.astro](src/components/Harbor.astro)、切手は [Price.astro](src/components/Price.astro)、雲と紙飛行機は [Return.astro](src/components/Return.astro) にあります。飛行機と手紙の経路は [src/airmail.ts](src/airmail.ts)、見た目は [src/passage.css](src/passage.css) で調整できます。 |
+| SNS の共有画像 | [art/share.mjs](art/share.mjs) にある見出しと屋号を編集し、`node art/share.mjs` で [共有画像](public/share.jpg) を更新します。独自ドメインへ移行する場合はビルド変数 `SITE_URL` に新しい公開先を指定します。 |
 | 3D | [art](art/) の .blend 7点と [再構築スクリプト](art/studio.py) を参照してください。サイトの起動・ビルドに Blender は不要です。 |
 
 ### 技術と検証コマンド
@@ -75,6 +76,7 @@ Astro 7 の静的出力、TypeScript、CSS、ブラウザ標準のダイアロ�
 
 ```powershell
 npm.cmd run qa
+npm.cmd run qa:delivery
 npm.cmd run screens
 node art/sections.mjs
 node art/scroll.mjs
@@ -95,6 +97,6 @@ node art/greeting.mjs
 - [ ] 実案件の掲載許諾、仮写真の差し替え、制作期間の案内方法
 - [ ] メール・LINE・Instagram の本人管理アカウント、受付導線と送受信テスト
 - [ ] 利用規約、個人情報の扱い、必要な事業者表示、解析の要否
-- [ ] 正式受付の準備後に noindex の解除、正式URL・OGP・検索設定、実機最終確認
+- [ ] 正式受付の準備後に noindex の解除、正式URLと共有画像の再確認、検索設定、実機最終確認
 
 本稿には契約期間、解約金、追加料金、納期の保証、実績件数、架空の評価を掲載していません。

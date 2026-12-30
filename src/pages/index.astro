@@ -14,6 +14,9 @@ import '../style.css'
 import '../motion.css'
 import '../passage.css'
 const base=plans[0]
+const title=brand.name+'｜ホームページ制作と、メールで頼める更新・保守'
+const description=brand.name+'は、個人やお店、小さな会社のためのWeb制作スタジオです。初期費用'+base.initial+'円、月額'+yen(base.monthly)+'円から。ご相談も公開後の更新も、全国どこからでもオンラインで。'
+const site=new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/'), Astro.site!)
 
 ---
 <!doctype html>
@@ -23,8 +26,18 @@ const base=plans[0]
  <meta name="viewport" content="width=device-width, initial-scale=1"/>
  <link rel="preload" as="font" href="./fonts/maru.woff2" type="font/woff2" crossorigin/>
  <meta name="theme-color" content="#a6ddfa"/>
- <title>{brand.name}｜ホームページ制作と、メールで頼める更新・保守</title>
- <meta name="description" content={brand.name+'は、個人やお店、小さな会社のためのWeb制作スタジオです。初期費用'+base.initial+'円、月額'+yen(base.monthly)+'円から。ご相談も公開後の更新も、全国どこからでもオンラインで。'}/>
+ <title>{title}</title>
+ <meta name="description" content={description}/>
+ <meta property="og:type" content="website"/>
+ <meta property="og:locale" content="ja_JP"/>
+ <meta property="og:title" content={title}/>
+ <meta property="og:description" content={description}/>
+ <meta property="og:url" content={site.href}/>
+ <meta property="og:image" content={new URL('share.jpg',site).href}/>
+ <meta property="og:image:width" content="1200"/>
+ <meta property="og:image:height" content="630"/>
+ <meta property="og:image:alt" content={brand.name+'の配達鳥、'+brand.mascot+'がハートの手紙を運ぶ様子'}/>
+ <meta name="twitter:card" content="summary_large_image"/>
  <meta name="robots" content="noindex,nofollow"/>
  <link rel="icon" href="./mark.svg" type="image/svg+xml"/>
 </head>
@@ -100,6 +113,7 @@ const base=plans[0]
    <path d="M28 52Q29 11 55 3q26 6 29 49-10-5-19-4Q64 14 55 3 45 16 46 48q-9 0-18 4Z" fill="#fff8e8" stroke="none"/>
   </svg>
   <img src="./images/letter.webp" width="240" height="240" alt="" loading="lazy"/>
+  <canvas width="304" height="304"></canvas>
  </div>
  <section id="flow" class="block">
   <div class="wrap split">
@@ -116,28 +130,40 @@ const base=plans[0]
  </section>
  </div>
  <Return/>
- <section id="faq" class="wrap block split"><div class="side"><span class="eyebrow">FAQ</span><h2>よくある質問</h2></div><Faq/></section>
+ <div class="closing">
+ <section id="faq" class="wrap block split">
+   <div class="side"><span class="eyebrow">FAQ</span><h2>よくある質問</h2><div class="roost" aria-hidden="true"></div></div>
+   <Faq/>
+ </section>
  <section id="contact" class="block">
+  <div class="home-sky" aria-hidden="true">
+   <img src="./images/cloud.webp" width="320" height="320" loading="lazy" alt=""/>
+   <img src="./images/cloud.webp" width="320" height="320" loading="lazy" alt=""/>
+   <svg viewBox="0 0 480 120" fill="none" preserveAspectRatio="none"><path d="M-12 74 Q82 10 116 66 C163 146 220 45 169 55 S188 141 303 64 Q382 6 477 38" stroke="#477ea3" stroke-dasharray="6 10" stroke-linecap="round" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+  </div>
+  <div class="courier" aria-hidden="true"><canvas width="320" height="320"></canvas></div>
+  <img class="last-letter" src="./images/letter.webp" alt="" aria-hidden="true" width="240" height="240" loading="lazy"/>
   <div class="wrap correspondence">
    <div class="invitation">
-    <img class="foot-bird" src="./images/poppo-sm.webp" alt="" width="320" height="320" loading="lazy"/>
+    <div class="foot-bird"><img src="./images/poppo-sm.webp" alt="" width="320" height="320" loading="lazy"/></div>
     <h2>どんなページを<br/>つくりましょうか。</h2>
 
-    <p class="channels">メール・LINE・Instagram DM での<br/>受付を準備中です。</p>
+    <p class="channels">メール・LINE・Instagramでの受付を準備中です。</p>
    </div>
    <div class="draft">
     <div class="address"><label for="message">{brand.name}さんへ</label>
      <div class="frank" aria-hidden="true"><img src="./images/cloud.webp" alt="" loading="lazy" width="130" height="130"/><small>AIR MAIL</small></div>
-     <Postmark id="outgoing"/>
+     <Postmark id="outgoing"/><i class="stamp-flash" aria-hidden="true"></i>
     </div>
-    <textarea id="message" aria-label="ご相談の下書き" rows="5" placeholder="たとえば、&#10;来月、喫茶店を開きます。&#10;メニューと地図を載せたいのですが、&#10;何を用意すればいいですか？"></textarea>
+    <textarea id="message" aria-label="ご相談の下書き" rows="5" placeholder="来月、喫茶店を開きます。&#10;メニューと地図を載せるには&#10;何を用意すればいいですか？"></textarea>
     <div class="draft-foot">
-     <p id="notice" role="status">下書き専用です。<br/>送信・保存はされません。</p>
+     <p id="notice" role="status">下書き専用です。<br/>送信・保存はしません。</p>
      <button id="copy" class="btn" disabled>下書きをコピー</button>
     </div>
    </div>
   </div>
  </section>
+ </div>
  </main>
  <footer><div class="wrap space"><a class="logo" href="#top"><img src="./mark.svg" width="64" height="50" alt=""/>{brand.name}</a><small>© {brand.en}</small><a href="#top" aria-label="ページ上部へ" class="circle up"><svg class="ico"><use href="#arrow"/></svg></a></div></footer>
  <script src="../client.ts"></script>

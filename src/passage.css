@@ -11,7 +11,9 @@
 .aircraft img,.aircraft canvas{position:absolute;inset:0;height:auto;width:100%}
 .aircraft canvas{opacity:0}
 .cargo{display:none;position:absolute;pointer-events:none;z-index:2;width:160px;height:160px;top:0;left:0;translate:-50% -50%;transform-origin:50% 50%}
-.cargo img{display:block;width:100%;filter:drop-shadow(0 5px 5px #34221020)}
+.cargo img,.cargo canvas{position:absolute;inset:0;width:100%;height:auto;filter:drop-shadow(0 6px 5px #34221028)}
+.cargo canvas{opacity:0}
+.moving .cargo.rendered img{visibility:hidden}
 .cargo svg{position:absolute;width:88%;bottom:60%;left:6%;transform-origin:50% 100%;rotate:-2deg}
 #price{--space:clamp(84px,9vw,120px);position:relative;padding-top:clamp(60px,5.6vw,106px);padding-bottom:0}
 #price .plans,#price .caution,#price .price-title{margin-left:var(--space)}
@@ -24,7 +26,7 @@ article:nth-child(3) .souvenir{rotate:-4deg}
 #price #simulator{position:relative;margin-top:clamp(84px,9vw,142px);padding:4% 0 0;border-radius:0;background:transparent}
 #simulator:before{content:"";position:absolute;z-index:-1;inset:-2px calc(50% - 50vw) -4px;background:linear-gradient(180deg,#bce7ff,var(--cloud))}
 #simulator:after{content:"";position:absolute;z-index:-1;height:clamp(48px,6vw,113px);width:100vw;left:calc(50% - 50vw);bottom:100%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 110' preserveAspectRatio='none'%3E%3Cpath d='M0 72Q105 11 209 42T482 46Q628 15 717 54T980 40Q1177 -18 1440 52V111H0Z' fill='%23bce7ff'/%3E%3C/svg%3E") center bottom/100% 100%}
-@media(min-width:801px){#price .intro{padding-left:5%}}
+@media(min-width:901px){#price .intro{padding-left:5%}}
 #price .parcel{width:min(63%,250px);aspect-ratio:1;margin:3% 0 0 7%;position:relative}
 #price .parcel img{width:100%;max-width:none;margin:0;display:block;position:static}
 #faq.block{padding-top:clamp(32px,5vw,80px)}
@@ -51,6 +53,18 @@ article:nth-child(3) .souvenir{rotate:-4deg}
  #price .plans .btn{font-size:14px}
  #price #simulator{padding:28px 2% 0}
 }
+@media(max-width:900px){
+ #price #simulator{display:block;padding:26px 0 0;max-width:600px;margin-inline:auto}
+ #price .intro{display:flex;flex-direction:column;justify-content:center;min-height:clamp(78px,21vw,110px);padding:0 27% 0 0;margin-bottom:16px}
+ #price .intro h3{font-size:clamp(18px,5.6vw,30px);white-space:nowrap}
+ #price .intro .eyebrow{font-size:15px;margin-bottom:6px}
+ #price .parcel{position:absolute;right:0;top:50%;translate:0 -50%;width:clamp(70px,25%,130px);margin:0}
+ #price #quiz{margin-right:clamp(25px,7.5vw,40px);padding:clamp(14px,4vw,28px);min-height:0}
+ #price #quiz button:not(.back){font-size:14px;padding:12px 10px}
+ #price #quiz .btn{font-size:14px;padding-inline:6px}
+ #price #quiz h4{font-size:clamp(17px,4.6vw,21px);margin-bottom:14px}
+ #price #quiz .back{margin-right:10px}
+}
 @media(max-width:560px){
  .night{width:82px;left:54%;top:1px}
  .coast{width:820px;left:81%;translate:-81% 0}
@@ -70,7 +84,7 @@ article:nth-child(3) .souvenir{rotate:-4deg}
  .moving .delivery.waiting .package{visibility:hidden}
  .moving .aircraft.rendered img{visibility:hidden}
  .moving .cargo{display:block;opacity:0}
- .moving .parcel:not(.answered) img{visibility:hidden}
+ .moving .parcel img{visibility:hidden}
  .moving #price .souvenir{scale:var(--stuck,1);rotate:var(--tilt,0deg)}
  .moving #price .plans:before{height:var(--trail-end);bottom:auto}
  .moving .night{transform:translate(var(--lunar-x,0),var(--lunar-y,0)) rotate(var(--turn,0deg))}

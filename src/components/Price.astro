@@ -38,7 +38,7 @@ const sameInitial = plans.every(p=>p.initial===plans[0].initial)
    <div class="plan-name"><h3>{p.name}</h3><p>{p.for}</p></div>
    <div class="scope">
     <div>{p.pages}ページ{p.pages===1?'構成':'まで'}<span>月{p.updates}回の更新</span></div>
-    <p>{p.original && <span>オリジナルデザイン・</span>}<span>{p.motion}</span></p>
+    <p>{p.original && <span>オリジナルデザイン</span>}<span>例：{p.motion}</span></p>
    </div>
    <div class="price">月額 <strong>{yen(p.monthly)}</strong> 円
     {!sameInitial && <small>初期費用 {yen(p.initial)}円</small>}</div>
@@ -48,7 +48,7 @@ const sameInitial = plans.every(p=>p.initial===plans[0].initial)
  <p class="caution">表示料金は目安です。ドメインや追加のご依頼にかかる費用は、内容を伺ってご案内します。</p>
  <div id="simulator">
   <div class="intro"><span class="eyebrow">Plan Finder</span><h3>料金シミュレーター</h3>
-  <div class="parcel"><img src="./images/letter.webp" alt="" width="240" height="240" loading="lazy"/></div></div>
+  <div class="parcel" data-step="0" aria-hidden="true"><img src="./images/letter.webp" alt="" width="240" height="240" loading="lazy"/></div></div>
   <div id="quiz"></div>
  </div>
 </section>
@@ -64,7 +64,7 @@ const sameInitial = plans.every(p=>p.initial===plans[0].initial)
  .plans p,.intro p{font-size:clamp(13px,1.06vw,15px);margin-top:7px;line-height:1.65}
  .plans p{color:#43546a}
  .scope div{font:900 clamp(16px,1.25vw,19px) var(--jp)}
- .scope p span{display:inline-block}
+ .scope p span{display:block}
  .scope div span{margin-left:1em;padding-left:1em;border-left:1px solid #10294655}
  .price{font-weight:900;white-space:nowrap}
  .price strong{font:650 clamp(30px,2.97vw,45px)/1 var(--en);letter-spacing:-.04em}
@@ -117,11 +117,11 @@ const sameInitial = plans.every(p=>p.initial===plans[0].initial)
 <script>
  import {plans,features,yen} from '../data'
  const quiz=document.getElementById('quiz')!
- const picture=document.querySelector<HTMLImageElement>('.intro img')!
+ const parcel=document.querySelector<HTMLElement>('#simulator .parcel')!
  const steps=[
-   { title:'何ページくらい必要ですか？', options:plans.map((p,i)=>i?(plans[i-1].pages+1)+'〜'+p.pages+'ページ':p.pages+'ページにまとめたい').concat((plans.at(-1)!.pages+1)+'ページ以上') },
-   { title:'どんなデザインがお好みですか？', options:['シンプルで読みやすく','オリジナルの色やレイアウト','動きのあるリッチな演出'] },
-   { title:'更新はどのくらいのペースですか？', options:plans.map((p,i)=>(i===2?'月'+(plans[1].updates+1)+'〜':'月')+p.updates+'回'+(i===0?'まで':'')).concat('月'+(plans.at(-1)!.updates+1)+'回以上') }
+   { title:'何ページにしますか？', options:plans.map((p,i)=>i?(plans[i-1].pages+1)+'〜'+p.pages+'ページ':p.pages+'ページにまとめたい').concat((plans.at(-1)!.pages+1)+'ページ以上') },
+   { title:'どんなデザインがお好みですか？', options:['シンプルで読みやすく','オリジナルの色やレイアウト','スクロールで動く3D演出'] },
+   { title:'月に何回、更新しますか？', options:plans.map((p,i)=>(i===2?'月'+(plans[1].updates+1)+'〜':'月')+p.updates+'回'+(i===0?'まで':'')).concat('月'+(plans.at(-1)!.updates+1)+'回以上') }
  ]
  const answers:number[]=[]
  let step=0
@@ -133,9 +133,7 @@ const sameInitial = plans.every(p=>p.initial===plans[0].initial)
  }
  function show(focus=true){
    quiz.replaceChildren()
-   picture.closest<HTMLElement>('.parcel')!.classList.toggle('answered',step!==0)
-   picture.src='./images/'+['letter','shop','post','coin'][step]+'.webp'
-   picture.style.transform='rotate('+step*7+'deg)'
+   parcel.dataset.step=String(step)
    const question=steps[step]
    if(question){
      add('span','Q. 0'+(step+1)+' / 03')
@@ -154,7 +152,7 @@ const sameInitial = plans.every(p=>p.initial===plans[0].initial)
        const reasons=[
          'ページを分けずに内容をまとめるなら、月'+plan.updates+'回の更新も含むこのプランで始められます。',
          'お店の色や書体を決めるところから、一緒にデザインを考えられます。',
-         'スクロールに合わせて写真や文字を動かすなど、見せ方からご相談いただけます。'
+         'このサイトの配達鳥のように、スクロールで動く3Dの演出を取り入れられます。'
        ]
        const key=answers.lastIndexOf(index)
        const reason=key===0 ? 'ご希望のページ数なら、'+plan.pages+'ページまで作れるこのプランに収まります。' :
@@ -184,7 +182,12 @@ const sameInitial = plans.every(p=>p.initial===plans[0].initial)
      title.tabIndex=-1
      title.focus({preventScroll:true})
      const rect=quiz.getBoundingClientRect()
-     if(rect.top<90||rect.bottom>innerHeight)quiz.scrollIntoView({block:'start'})
+     const section=parcel.closest<HTMLElement>('#simulator')!
+     const canShowBoth=section.offsetHeight<=innerHeight-80
+     if(rect.top<78||rect.bottom>innerHeight||section.getBoundingClientRect().top<60){
+       const target=canShowBoth||step<steps.length?section:quiz
+       target.scrollIntoView({block:'start'})
+     }
    }
  }
  show(false)

@@ -20,7 +20,7 @@ import {brand} from '../data'
    </svg>
   </div>
   <div class="hello">
-   <h2>こんにちは。<br/>{brand.name}です。</h2>
+   <h2>こんにちは。<br/><span>{brand.name}です。</span></h2>
    <p>3Dアーティストがひとりで営む、<wbr/>ホームページの制作室です。</p>
    <p>パン屋さんなら、食パンの焼き上がり時刻。<br/>路地裏の美容室なら、曲がり角の目印の写真。<br/>お客さまが知りたいことを、一緒に考えます。</p>
    <p>ご相談はオンラインで、全国どこからでも。</p>
@@ -35,6 +35,9 @@ import {brand} from '../data'
  .street:before,.street:after{content:"";position:absolute;inset:0;background:center/contain no-repeat;pointer-events:none}
  .shop{position:absolute;width:55.555%;left:23.15%;top:12.27%;filter:drop-shadow(0 11px 5px #1d3e5222)}
  .hello h2{font-size:clamp(38px,3.7vw,58px);margin-bottom:24px}
+ .hello h2 span{white-space:nowrap}
+ @media(min-width:801px) and (max-width:960px){.hello h2{font-size:3.94vw}}
+ @media(max-width:360px){.hello h2 span{font-size:8.9vw}}
  .hello p{font-size:clamp(16px,1.2vw,18px);line-height:2;line-break:strict;letter-spacing:.015em;text-wrap:pretty}
  .hello p+p{margin-top:.9em}
  @media(min-width:801px) and (max-width:1010px),(max-width:385px){.hello p br{display:none}}
