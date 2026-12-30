@@ -1,0 +1,13 @@
+320 { overflow: 0, clipped: [] }
+375 { overflow: 0, clipped: [] }
+Passed interactive checks 375
+390 { overflow: 0, clipped: [] }
+768 { overflow: 0, clipped: [] }
+820 { overflow: 0, clipped: [] }
+912 { overflow: 0, clipped: [] }
+1024 { overflow: 0, clipped: [] }
+1280 { overflow: 0, clipped: [] }
+1440 { overflow: 0, clipped: [] }
+Passed interactive checks 1440
+1920 { overflow: 0, clipped: [] }
+[]

@@ -1,0 +1,26 @@
+{
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "playwright": "^1.66.1",
+    "sharp": "^0.35.6",
+    "subset-font": "^2.10.0",
+    "typescript": "^6.0.3"
+  },
+  "name": "tegami-web",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "qa": "node art/test.mjs",
+    "screens": "node art/screens.mjs",
+    "fonts": "node art/fonts.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/outfit": "^6.0.1",
+    "@fontsource/zen-kaku-gothic-new": "^6.0.1",
+    "@fontsource/zen-maru-gothic": "^6.0.1",
+    "astro": "^7.5.5"
+  }
+}

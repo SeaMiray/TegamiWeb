@@ -1,0 +1,21 @@
+<svg viewBox="0 0 540 375" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#162c45" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+ <g transform="translate(136 260) rotate(-6)">
+  <path d="M8 3 50 0l11 58-13 3-6-13-32 3-1 11H0Z" fill="#fff8db"/>
+  <path d="M14 9 43 7l-4 35-31 3Z" fill="#162c45"/>
+  <path d="M18 34l12-1m-13-4 15-2m-12-6q-1-6 6-6c7 0 5 6 3 6Z" stroke="#fffdf6" stroke-width="1.9"/>
+ </g>
+ <g transform="translate(382 262)">
+  <path d="M26 26C9 23 4 3 7-2l13 9C15-10 24-23 30-24c8 9 6 18 4 25q10-18 22-19c4 12-3 25-13 34q18-11 22-7 0 13-20 17Z" fill="#c3e19e"/>
+  <path d="M29 24 18 10m19 10L48-2"/>
+  <path d="M16 24l40-2-4 9-3 26-26 1-3-26Z" fill="#f48962"/>
+  <path d="m21 32 30-2m-24 9 1 10"/>
+ </g>
+ <!-- little cat on the pavement -->
+ <g transform="translate(236 308)">
+  <path d="M7 24C3 27-8 29-7 22s-9-9-9-2q-1 18 23 11" fill="#243752"/>
+  <path d="M3 32C-2 23 1 18 6 14 3 11 4 3 8-5l6 6 8-1 5-8 3 14c1 7-3 10-7 11q4 6 4 15Z" fill="#243752"/>
+  <path d="m11 8 1 1m11-2-1 1" stroke="#fff" stroke-width="3.2"/>
+  <path d="m16 12 1 1" stroke="#ffa98e"/>
+ </g>
+ <path d="M80 352l70-3m95 7 15-1m132-15 27-2M373 265l-3-11m10 6 7-10m-261 6-7-6"/>
+</svg>

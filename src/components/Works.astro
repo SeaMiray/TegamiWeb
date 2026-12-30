@@ -1,0 +1,137 @@
+---
+import Harbor from './Harbor.astro'
+import {works} from '../data'
+---
+<section id="works" class="block">
+ <div class="night" aria-hidden="true">
+  <svg viewBox="0 0 260 128" fill="#ffe6a9">
+   <path d="M145 28a34 34 0 1 0 32 52Q130 86 145 28Z"/>
+   <path d="M61 37q8 0 9-11 0 10 9 11-9 1-9 12-1-11-9-12M198 82q6 0 6-9 1 9 7 9-6 1-7 9 0-9-6-9"/>
+   <circle cx="29" cy="94" r="2.9"/><circle cx="226" cy="37" r="2.8"/><circle cx="112" cy="110" r="1.5"/>
+  </svg>
+ </div>
+ <div class="wrap">
+  <div class="space">
+   <div><span class="eyebrow">Works</span><h2>制作事例</h2></div>
+   <div class="arrows" hidden={works.length<2}>
+    <span class="number"><b id="current">01</b> / {String(works.length).padStart(2,'0')}</span>
+    <button class="circle prev" aria-label="前の事例"><svg class="ico"><use href="#arrow"/></svg></button>
+    <button class="circle next" aria-label="次の事例"><svg class="ico"><use href="#arrow"/></svg></button>
+   </div>
+  </div>
+  {works.some(w=>w.concept)&&<p class="note">架空のお店や企業を想定したデザイン例です。</p>}
+  <div class="gallery" aria-label="制作事例の一覧" tabindex="0">
+   {works.map(item=>
+    <article>
+     <button class="view" aria-haspopup="dialog" aria-label={item.title+'を拡大する'}>
+      <div class={'sample '+(item.concept?item.file:'client')}>
+       <img data-photo={'./images/'+item.file+'.webp'} alt={item.alt} width="1250" height="810" decoding="async"/>
+       <noscript><img src={'./images/'+item.file+'.webp'} alt={item.alt} width="1250" height="810"/></noscript>
+       {item.concept && item.file==='bread' && <><span>麦と朝 <small>BAKERY &amp; COFFEE</small></span><em>朝九時、<br/>パンが焼けます。</em><small>Our bread　　 About　　 Access　　☰</small></>}
+       {item.concept && item.file==='hair' && <><span>mizu<br/><i>hair.</i></span><small>HAIR DESIGN STUDIO　 /　 TOKYO</small><em>Reservation　↗</em></>}
+       {item.concept && item.file==='house' && <><span>稜線建築設計</span><small>PROJECTS　　 PROFILE　　 CONTACT</small><em>RYOSEN</em></>}
+      </div>
+      <span class="zoom">＋</span>
+     </button>
+     <div class="caption"><h3>{item.title}</h3><span>{item.category}</span><small>{item.concept?'Concept Work':'Client Work'}</small></div>
+     <p class="about">{item.description}</p>
+    </article>
+   )}
+  </div>
+ </div>
+ <Harbor/>
+ <dialog aria-labelledby="work-title">
+  <button aria-label="閉じる" class="circle close">×</button>
+  <div id="preview"></div>
+  <div class="dialog-copy"><span></span><h3 id="work-title"></h3><p></p></div>
+ </dialog>
+</section>
+<style>
+ #works{background:var(--ink);color:white;overflow:hidden;padding-bottom:0;position:relative;padding-top:clamp(30px,4vw,78px)}
+ .arrows[hidden]{display:none}.arrows,.caption{display:flex;align-items:center;gap:12px}
+ .number{font:500 15px var(--en);margin-right:16px;letter-spacing:.1em}
+ .number b{font-size:23px}
+ .prev{rotate:180deg}
+ .note{margin:1rem 0 2.6rem;font-size:15px}
+ .gallery{display:flex;gap:3.6%;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:calc((100% - 100vw)/2);padding-right:calc((100vw - 100%)/2);padding-bottom:1rem}
+ article{flex:0 0 64%;scroll-snap-align:start}
+ article:last-child{margin-right:36%}
+ .view{border:0;padding:0;background:none;display:block;width:100%;position:relative;border-radius:20px;overflow:hidden}
+ .view:focus-visible{outline-offset:-6px}
+ .sample{font-family:Georgia,'Yu Mincho',serif;font-weight:400;container-type:inline-size;position:relative;aspect-ratio:1.65;overflow:hidden;text-align:left}
+ .sample img{width:100%;height:100%;object-fit:cover;transition:scale .7s}
+ .sample img[data-photo]:not([src]){display:none}
+ .sample>*:not(img,noscript){position:absolute;z-index:1}
+ .sample em{font-style:normal}
+ .view:hover img{scale:1.04}
+ .bread{color:#fff6da;background:#271e18}
+ .bread img{opacity:.74}
+ .bread>span{top:5%;left:5%;font:bold 3.7cqw serif;letter-spacing:.2em}
+ .bread>span small{display:block;font:1.05cqw var(--en);letter-spacing:.17em}
+ .bread>small{right:5%;top:7%;font:1.6cqw var(--en)}
+ .bread em{font:bold 4.4cqw/1.8 'Yu Mincho',serif;letter-spacing:.14em;left:8%;bottom:13%;text-shadow:0 0 1em #48230f}
+ .hair{background:#f2eade;color:#582810}
+ .hair img{width:59%;margin:0 0 0 auto;display:block;object-position:58% 50%;filter:sepia(.25)}
+ .hair span{font-size:19cqw;line-height:.69;top:20%;left:5%;letter-spacing:-.08em}
+ .hair i{margin-left:6cqw}
+ .hair small{font:1.1cqw var(--en);letter-spacing:.11em;left:6%;bottom:7%}
+ .hair em{background:#fff7e8;bottom:6%;right:4%;padding:1.4cqw 3cqw;font-size:1.6cqw}
+ .house{color:white;background:#000}
+ .house img{opacity:.82}
+ .house>span,.house small{top:6%;font:500 2.1cqw var(--en);left:4%;letter-spacing:.15em}
+ .house small{left:auto;right:4%;font-size:1.4cqw}
+ .house em{font:500 13cqw/1 var(--en);bottom:3%;left:4%;letter-spacing:-.06em}
+
+ .caption{margin:24px 0 0;flex-wrap:wrap}
+ .caption span{font-size:14px}
+ .caption small{margin-left:auto;color:#c0d6e9;font:500 13px var(--en)}
+ .zoom{position:absolute;right:16px;bottom:16px;background:white;color:var(--ink);width:44px;line-height:44px;border-radius:50%;font-size:22px;transition:rotate .35s}
+ .view:hover .zoom{rotate:90deg}
+ .about{display:none}
+ dialog{color:var(--ink);padding:0;border:0;border-radius:22px;width:min(94vw,960px,112vh);max-height:92dvh}
+ dialog::backdrop{background:#061629cc}
+ .close{background:white;position:absolute;right:12px;top:12px;z-index:2;font-size:26px}
+ .dialog-copy{padding:4% 6%}
+ .dialog-copy span{font:600 14px var(--en);color:#af381d}
+ .dialog-copy p{margin-top:.5em;line-height:1.8}
+ @media(max-width:760px){
+  article{flex-basis:91%}article:last-child{margin-right:9%}
+  .note{font-size:13px;margin:20px 0}
+  .arrows{gap:6px}.number{display:none}
+  .caption{gap:6px;margin-top:12px}.caption h3{font-size:18px}.caption span{font-size:11px}
+  .caption small{font-size:10px}.zoom{width:30px;line-height:30px;right:8px;bottom:8px;font-size:17px}
+  .view{border-radius:11px}.dialog-copy p{font-size:14px}.close{scale:.8;top:0;right:0}
+ }
+</style>
+<script>
+ const gallery=document.querySelector<HTMLElement>('.gallery')!
+ const loadExamples=()=>{
+   gallery.querySelectorAll<HTMLImageElement>('img[data-photo]:not([src])').forEach(el=>{el.src=el.dataset.photo!})
+ }
+ if('IntersectionObserver' in window){
+   const photos=new IntersectionObserver(entries=>{
+     if(!entries.some(entry=>entry.isIntersecting))return
+     loadExamples()
+     photos.disconnect()
+   },{rootMargin:'620px 0px'})
+   photos.observe(gallery)
+ }else loadExamples()
+ const items=Array.from(gallery.querySelectorAll('article'))
+ const dialog=document.querySelector('dialog')!
+ const stride=()=>items.length>1?items[1].offsetLeft-items[0].offsetLeft:1
+ const current=()=>Math.round(gallery.scrollLeft/stride())
+ gallery.addEventListener('scroll',()=>document.getElementById('current')!.textContent=String(current()+1).padStart(2,'0'))
+ document.querySelectorAll('.arrows button').forEach((btn,i)=>btn.addEventListener('click',()=>{
+   gallery.scrollTo({left:((current()+(i?1:-1)+items.length)%items.length)*stride()})
+ }))
+ for (const item of items) item.querySelector('button')!.addEventListener('click',()=>{
+   loadExamples()
+   document.getElementById('preview')!.replaceChildren(item.querySelector('.sample')!.cloneNode(true))
+   dialog.querySelector('h3')!.textContent=item.querySelector('h3')!.textContent
+   dialog.querySelector('.dialog-copy span')!.textContent=item.querySelector('.caption small')!.textContent
+   dialog.querySelector('p')!.textContent=item.querySelector('p')!.textContent
+   dialog.showModal()
+ })
+ dialog.querySelector('button')!.addEventListener('click',()=>dialog.close())
+ dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()})
+</script>

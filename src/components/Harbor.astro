@@ -1,0 +1,63 @@
+---
+const houses=[[18,220,1.08],[80,226,.8],[134,216,1.2],[209,224,.66],[642,237,.65],[698,244,.88],[757,245,.6],[1012,200,.84],[1062,195,.67],[1290,204,.93],[1346,212,1.12],[1410,220,.8]]
+const lights=Array.from({length:43},(_,i)=>({x:(i*487+71)%1439,y:(i*i*11+31*i+17)%163,r:i%4===0?2.6:1.45}))
+---
+<div class="harbor" aria-hidden="true">
+ <svg class="coast" viewBox="0 0 1440 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+   <defs>
+    <linearGradient id="lightBeam"><stop stop-color="#fff0a8" stop-opacity="0"/><stop offset="1" stop-color="#ffe595" stop-opacity=".8"/></linearGradient>
+    <g id="haven" stroke="#132e4b" stroke-width="3" stroke-linejoin="round">
+     <path d="M-28 0v-45L-5-72 21-45V0Z" fill="#7eacc6"/>
+     <path d="M21-45v45h21v-45L17-72H-5Z" fill="#446d91"/>
+     <path d="M-35-44-6-77h24l30 33H19L-6-68-27-44Z" fill="#df5541"/>
+     <path fill="#ffdf98" d="M-16-36h9v14h-9zm16 0h9v14H0zm-14 23H2V0h-16z" stroke-width="1.5"/>
+    </g>
+    <g id="spruce" stroke="#102946" stroke-width="2.5"><path d="M-21-18-8-42h-8L1-85l17 43H10l14 24Z" fill="#468689"/><path d="M1-52V0"/></g>
+   </defs>
+   <g class="stars" fill="#fff1c6">
+    {lights.map(({x,y,r},i)=>i%10===2?<path transform={'translate('+x+' '+y+')'} d="M-7 0Q0 0 0-9Q0 0 7 0Q0 0 0 9Q0 0-7 0"/>:<circle cx={x} cy={y} r={r}/>)}
+   </g>
+   <g class="distant">
+    <path fill="#234769" d="M-80 186Q50 118 217 174T464 182Q560 141 712 178T947 167Q1096 87 1222 164T1530 144V313H-80Z"/>
+    <path fill="#315979" d="M-70 227Q210 144 382 213T830 201Q969 137 1110 202L1510 219V280H-70Z"/>
+    <path d="M-50 230Q125 201 233 223T512 245Q677 204 880 230T1560 220V290H-50Z" fill="#1b4057"/>
+    <path d="M-40 239H1490V367H-40Z" fill="#4586a7"/>
+    {houses.map(([x,y,s])=><use href="#haven" transform={'translate('+x+' '+y+') scale('+s+')'}/>)}
+    {[[40,220,1],[178,225,.78],[254,228,.76],[286,232,1.1],[606,246,.9],[802,246,.68],[969,217,.94],[1100,196,.82],[1263,203,1.04],[1391,225,.65]].map(([x,y,s])=><use href="#spruce" transform={'translate('+x+' '+y+') scale('+s+')'}/>)}
+    <path d="M-50 210Q90 183 342 241L311 256H-50ZM571 248Q696 218 843 246L831 254H582Z" fill="#28636b" stroke="#102946" stroke-width="3"/>
+   </g>
+   <g stroke="#102946" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M885 246Q951 200 1046 183T1228 182Q1280 194 1470 207V258H923Z" fill="#33777b" stroke-width="3"/>
+    <path d="M1031 235q29-18 72-14m192-8 38 6m-374 15 19-8" stroke-width="2"/>
+    <g transform="translate(1170 68)" stroke-width="3.6">
+     <path class="beam" d="M-4 -4 -598-100 -598 100 -4 6Z" fill="url(#lightBeam)" stroke="none"/>
+     <path fill="#fff8dd" d="M-23 20h46l20 123h-87Z"/>
+     <path d="M-26 42h52l6 34h-64zm-11 65h74l6 36h-87Z" fill="#ed513c" stroke="none"/>
+     <path fill="#143753" d="M-6 143v-16a7 7 0 1 1 14 0v16M-4 95V85H4v10Zm1-30V55h7v10Z"/>
+     <path fill="#ffdd76" d="M-18-13h36v31h-36Z"/>
+     <path d="M-4-12v30M6-12v30M0-36v-11"/>
+     <path fill="#f2694f" d="M-24-12Q-17-34 0-34T24-12Z"/>
+     <path d="M-32 17V7h64v10" stroke-width="2"/>
+     <path fill="#e9e7d4" d="M-33 17h66v7h-66zm-17 121H50v10H-50Z"/>
+    </g>
+   </g>
+   <g class="tide">
+    <path d="M-74 269Q12 240 173 263T443 268Q520 251 634 269T930 264Q1049 248 1178 265T1519 256V384H-74Z" fill="#71b9ce"/>
+    <path d="M-5 281h79m12 1h33m205-2h38m40-13h47m30-16h26m86 37h60m45-21h21m141 29h86m23-27h48m79 15h82m25 3h30m81-19h62" stroke="#d5f0ef" stroke-width="4" stroke-linecap="round"/>
+   </g>
+   <g class="boat" stroke="#142d47" stroke-width="3" stroke-linejoin="round">
+    <path d="M0 0V-65M-22-2 -2-57v55Z" fill="#fff3d8"/>
+    <path d="M5-47 32-5H5Z" fill="#ffe2a4"/><path d="M-41-1H42L28 12h-55Z" fill="#de503d"/>
+    <path d="M1-68h-21l21 9" fill="#ef674d" stroke-width="2"/>
+   </g>
+   <path class="foam" fill="#bde4e7" d="M-80 307Q62 268 208 294T450 304Q609 272 815 301T1075 305Q1207 273 1520 303V390H-80Z"/>
+   <path fill="#fffdf6" d="M-60 307Q57 331 212 316T498 325Q677 360 807 324T1104 329Q1296 351 1500 306V377H-60Z"/>
+ </svg>
+ <svg class="vapor" viewBox="0 0 1440 360" preserveAspectRatio="none" fill="none">
+  <path d="M1530 76Q1393 158 1310 132C1185 94 1038 187 962 141S970 61 965 115C949 211 752 73 600 91S364 226 150 150T-240 98" stroke="#f5efd4" stroke-width="2" stroke-dasharray="6 9" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+ </svg>
+ <div class="aircraft">
+  <img src="./images/airmail.webp" loading="lazy" width="404" height="404" alt=""/>
+  <canvas width="404" height="404"></canvas>
+ </div>
+</div>

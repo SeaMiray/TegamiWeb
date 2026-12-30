@@ -1,0 +1,22 @@
+<div class="return" aria-hidden="true">
+ <svg viewBox="0 0 1440 180" preserveAspectRatio="none" class="cloudline">
+  <path fill="#d5eefb" d="M0 133Q102 34 188 93Q234 60 274 74Q356-10 448 90Q533 80 602 116Q673 49 749 81Q825 26 907 85Q1047 69 1090 99Q1161 22 1240 59Q1356-20 1440 61V180H0Z"/>
+  <path fill="#fffdf6" d="M0 92Q118 5 218 108Q287 95 331 139Q420 96 516 132Q628 81 721 127Q783 85 911 124Q971 53 1066 97Q1149 3 1272 100Q1352 71 1440 114V180H0Z"/>
+ </svg>
+ <svg class="postroute" viewBox="0 0 1440 164" preserveAspectRatio="none">
+  <path class="fold-path" stroke="#5286aa" stroke-width="2" stroke-linecap="round" fill="none" stroke-dasharray="5 9" vector-effect="non-scaling-stroke" d="M-120 84C180-45 270 165 536 102C798 40 654-41 620 60C572 202 1043 17 1173 73S1425 151 1550 47"/>
+ </svg>
+ <svg class="fold" viewBox="0 0 74 52" fill="none" stroke="#193956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2">
+  <path fill="#fffdf5" d="M3 7 70 3 34 49l-6-18Z"/>
+  <path fill="#ef5947" d="M3 7 24 27 70 3 23 19Z"/>
+  <path fill="#fff" d="M24 27 18 42l10-11L70 3Z"/>
+  <path d="M24 27 70 3 28 31l-4 11Z" fill="#bce7ff"/>
+ </svg>
+</div>
+<style>
+ .return{height:clamp(112px,12vw,204px);position:relative;overflow:clip;background:var(--cloud);pointer-events:none;margin:-1px auto}
+ .cloudline,.postroute{position:absolute;bottom:-1px;left:0;width:100%;height:100%}
+ .postroute{height:92%;opacity:.68}
+ .fold{width:clamp(50px,5.5vw,100px);position:absolute;left:0;top:0;transform:translate(72vw,5vw) rotate(25deg)}
+ @media(max-width:700px){.postroute{left:-21%;width:142%}.cloudline{width:160%;left:-30%}}
+</style>

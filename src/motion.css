@@ -1,0 +1,70 @@
+#service .street:before{background-image:url(/street.svg)}
+#service .street:after{background-image:url(/pavement.svg)}
+.journey{position:relative;overflow:clip}
+.wave{z-index:-1}
+.stage{z-index:1}
+.flight{transform-origin:50% 50%}
+.bird{translate:var(--mx,0px) var(--my,0px);transition:translate .45s ease-out}
+.pilot,.assembly,.delivery canvas{position:absolute;pointer-events:none;display:block;opacity:0;height:auto}
+.bird:not(.rendered) .pilot{display:none}
+.pilot{inset:-7%;width:114%}
+.assembly{width:72.24%;left:14.8%;top:.24%;filter:drop-shadow(0 10px 5px #1d3e5222)}
+.perch{position:absolute;top:27%;left:53%;width:13%;height:3.5%;border-radius:50%;background:#18365455;filter:blur(2px);transform:translate(-50%,-50%);opacity:0}
+.delivery{aspect-ratio:1;position:relative;width:min(100%,47vh);margin-top:22px}
+.delivery canvas{width:100%;inset:0}
+.delivery img{position:absolute;inset:auto auto 0 10%;width:68%}
+.delivery .package{width:43%;left:5%;top:-6%}
+.delivery .ding{position:absolute;width:17%;top:20%;left:71%;opacity:0}
+@media(max-width:900px){
+ #flow .side{display:flex;align-items:center;justify-content:center;gap:2%;flex-wrap:wrap;position:relative;text-align:left;margin-bottom:22px}
+ #flow .side h2{width:57%;padding-top:12px}
+ #flow .side .eyebrow{position:absolute;left:2.5%;top:10%;margin:0}
+ .delivery{width:36%;margin:0}
+ #flow .side{max-width:480px;margin-inline:auto}
+}
+@media(max-width:480px){
+ #flow .side .eyebrow{top:6%}
+ #flow .side h2{font-size:min(8vw,34px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ html.moving .rendered canvas{opacity:1}
+ html.moving .street.rendered .shop,html.moving .delivery.rendered img,html.moving .bird.rendered picture,html.moving .bird.rendered .sequence{visibility:hidden}
+ html.moving .bird.enroute{translate:0 0}
+ html.moving .bird.enroute img{animation:none;transform:none}
+ html.moving .bird.enroute:not(.landed){pointer-events:none}
+ html.moving .bird.landed{cursor:pointer}
+ html.moving .bird.landed .pilot{filter:drop-shadow(0 8px 4px #23457220)}
+ html.moving .bird.landed:hover .pilot{translate:0 -3%}
+ html.moving .bird.landed:active .pilot{translate:0 1%}
+ html.moving .greeting{left:50%;top:50%;transition:opacity .2s;transform-origin:center;rotate:0deg;white-space:nowrap}
+ html.moving .greeting:not(:empty){translate:-50% -100%}
+ html.moving .greeting:after{left:47%}
+ html.moving .street:before{transform:translateY(var(--back,0px)) scale(var(--depth,1));transform-origin:50% 75%}
+ html.moving .street:after{transform:translateY(var(--front,0px));opacity:var(--inked,1)}
+ html.moving .route:before{content:"";position:absolute;top:0;left:20px;height:var(--dashed,0px);border-left:2px solid #e14930;z-index:1}
+ html.moving .route{position:relative}
+ html.moving .route li:before{background:#779ab6;z-index:2;transition:background .25s,scale .35s var(--ease)}
+ html.moving .route li.reached:before{background:var(--red)}
+ html.moving .route li.now:before{scale:1.42}
+ html.moving .route li > *{translate:var(--indent,0px) 0}
+ html.moving .delivery.sent .ding{opacity:1;scale:1}
+ html.moving .delivery .ding{scale:.3;transition:opacity .18s,scale .38s var(--ease)}
+ html.moving .gallery article{transform-origin:50% 80%;transform:perspective(950px) rotateY(var(--fan,0deg)) rotateZ(var(--twist,0deg)) scale(var(--paper,1))}
+ html.moving .plans article{position:relative}
+ html.moving .plans article:after{content:"";pointer-events:none;position:absolute;bottom:-1px;left:0;right:0;border-bottom:1.5px solid var(--ink);transform-origin:left;scale:var(--ruled,0) 1}
+ html.moving .plans article + article{border-color:transparent}
+ html.moving .plans article:last-child:after{display:none}
+ html.moving .address svg{scale:1.32;opacity:0;transition:scale .23s cubic-bezier(.3,1.7,.45,1),opacity .15s}
+ html.moving .draft.stamped svg{opacity:.83;scale:1}
+ html.moving .draft{translate:0 var(--lift,0px)}
+ html.moving .foot-bird{translate:var(--replyX,0) var(--replyY,0)}
+ html.moving #works .space{translate:var(--insetX,0) 0}
+ html.moving .trail{stroke-dashoffset:var(--dash,0)}
+ @media(max-width:740px),(max-aspect-ratio:4/5) and (max-width:1024px){
+  html.moving .route:before{left:10px}
+ }
+}
+@media print{
+ .pilot,.assembly,.delivery canvas{display:none}
+ .bird picture,.delivery img,.shop{visibility:visible!important}
+}

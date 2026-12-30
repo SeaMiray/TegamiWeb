@@ -1,0 +1,145 @@
+---
+import {brand,nav,plans,yen,flow} from '../data'
+import Service from '../components/Service.astro'
+import Postmark from '../components/Postmark.astro'
+import Return from '../components/Return.astro'
+import Road from '../components/Road.astro'
+import Works from '../components/Works.astro'
+import Price from '../components/Price.astro'
+import Faq from '../components/Faq.astro'
+import '@fontsource-variable/outfit'
+import '@fontsource/zen-kaku-gothic-new/700.css'
+import '@fontsource/zen-maru-gothic/900.css'
+import '../style.css'
+import '../motion.css'
+import '../passage.css'
+const base=plans[0]
+
+---
+<!doctype html>
+<html lang="ja" data-theme="light">
+<head>
+ <meta charset="utf-8"/>
+ <meta name="viewport" content="width=device-width, initial-scale=1"/>
+ <link rel="preload" as="font" href="./fonts/maru.woff2" type="font/woff2" crossorigin/>
+ <meta name="theme-color" content="#a6ddfa"/>
+ <title>{brand.name}｜ホームページ制作と、メールで頼める更新・保守</title>
+ <meta name="description" content={brand.name+'は、個人やお店、小さな会社のためのWeb制作スタジオです。初期費用'+base.initial+'円、月額'+yen(base.monthly)+'円から。ご相談も公開後の更新も、全国どこからでもオンラインで。'}/>
+ <meta name="robots" content="noindex,nofollow"/>
+ <link rel="icon" href="./mark.svg" type="image/svg+xml"/>
+</head>
+<body id="top">
+ <svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 7 8 6a2 2 0 0 0 2 0l8-6"/></symbol>
+  </defs></svg>
+ <a class="skip" href="#service">サービス紹介へ</a>
+ <header>
+  <div class="bar">
+   <a class="logo" href="#top"><img src="./mark.svg" width="64" height="50" alt=""/>{brand.name}</a>
+   <nav id="nav" aria-label="メイン">{nav.map(([id,label])=><a href={'#'+id}>{label}</a>)}<a href="#simulator" class="mobile-only">料金シミュレーター</a></nav>
+   <a class="btn contact-btn" href="#contact"><svg class="ico"><use href="#mail"/></svg>お問い合わせ</a>
+   <button class="mobile-only menu" aria-label="メニュー" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+  </div>
+ </header>
+ <main>
+ <div class="journey">
+ <section class="hero">
+  <div class="horizon" aria-hidden="true">
+   {['left','high','far','near','below'].map(id=><img class={'puff '+id} src="./images/cloud.webp" alt=""/>)}
+   <svg class="trail" viewBox="0 0 1440 860" fill="none" preserveAspectRatio="none">
+    <path d="M-44 673C41 660 130 861 294 777S513 733 546 747M823 747C955 663 1132 814 1267 690C1386 581 1228 553 1247 660C1263 748 1446 676 1514 450"/>
+   </svg>
+   <svg class="plane" viewBox="0 0 74 52" fill="none" aria-hidden="true" stroke="#376184" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2">
+    <path fill="#fffdf5" d="M3 7 70 3 34 49l-6-18Z"/>
+    <path fill="#b2d4eb" d="M3 7 24 27 70 3 23 19Z"/>
+    <path fill="#fff" d="M24 27 18 42l10-11L70 3Z"/>
+    <path d="M18 42l12-6-2-5Z" fill="#376184"/>
+   </svg>
+  </div>
+  <div class="hero-inner">
+   <div class="headline">
+    <h1><span>ホームページを、</span><span>もっと<span class="line">気軽に<svg viewBox="0 0 232 21" aria-hidden="true"><path d="M3 13C43 7 85 4 126 5c28 0 64 1 103 5q4 2-1 4C164 10 98 9 33 16L6 19q-8 0-3-6Z" fill="currentColor"/><path d="M19 20Q56 13 131 13" stroke="currentColor" stroke-width="1.3" fill="none"/></svg></span>。</span></h1>
+   </div>
+   <div class="stage">
+    <div class="flight">
+    <button class="bird" aria-label={brand.mascot+'にあいさつする'}>
+     <picture><source srcset="./images/poppo-sm.webp" media="(max-width: 720px)"/>
+      <img src="./images/poppo.webp" alt="ハートの手紙をくわえた白い配達鳥" fetchpriority="high" width="1500" height="1500" />
+     </picture>
+     <img class="sequence" alt="" width="864" height="864"/>
+     <canvas class="pilot" width="720" height="720" aria-hidden="true"></canvas>
+    </button>
+    </div>
+    <span class="greeting" aria-live="polite"></span>
+    <svg class="swallows" viewBox="0 0 126 70" fill="currentColor" aria-hidden="true">
+     <path d="M4 27q16-7 31 3C41 19 53 10 73 12 57 16 45 21 37 37 25 28 14 27 4 27ZM73 46q12-4 22 2 10-10 26-7-17 0-25 13-9-8-23-8Z"/>
+    </svg>
+    <svg class="rays" viewBox="0 0 90 80" fill="currentColor" aria-hidden="true"><path d="M64 42Q48 8 52 7q6-4 12 15l4 17q1 6-4 3M43 58Q9 46 9 37q1-4 10 0l27 17q3 5-3 4M41 75q-12 5-22 3-6-4 4-7l17-1q7 2 1 5"/></svg>
+   </div>
+   <div class="offer">
+    <p>初期費用<strong>{yen(base.initial)}</strong>円、月額<strong>{yen(base.monthly)}</strong>円から。<br/>公開後の更新は、メール一本で頼めます。</p>
+    <div class="actions"><a class="btn red" href="#price">料金プランを見る<svg class="ico"><use href="#arrow"/></svg></a><a href="#works" class="btn white">制作事例を見る<svg class="ico"><use href="#arrow"/></svg></a></div>
+   </div>
+  </div>
+  <a class="scroll" href="#service">Scroll<svg class="ico"><use href="#arrow"/></svg></a>
+  <button class="pause" aria-label="動きを止める" aria-pressed="false"><i></i></button>
+  <svg class="wave" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q83 -3 172 59C242 34 342 66 382 102Q517 78 605 119Q708 100 782 120Q891 88 977 107Q1064 38 1191 77Q1273 17 1340 42Q1387 9 1440 9V140H0Z"/></svg>
+ </section>
+ <Service/>
+ </div>
+ <Road/>
+ <div class="passage">
+ <Works/>
+ <Price/>
+ <div class="cargo" aria-hidden="true">
+  <svg viewBox="0 0 112 102" fill="none" stroke="#172f4b" stroke-width="2.5" stroke-linejoin="round">
+   <path d="m5 49 31 45m0 0L29 45m47 49 31-45m-31 45 8-49"/>
+   <path d="M4 52a52 49 0 0 1 104 0q-12-9-25 0-26-11-54 0Q15 43 4 52Z" fill="#ef4b34"/>
+   <path d="M28 52Q29 11 55 3q26 6 29 49-10-5-19-4Q64 14 55 3 45 16 46 48q-9 0-18 4Z" fill="#fff8e8" stroke="none"/>
+  </svg>
+  <img src="./images/letter.webp" width="240" height="240" alt="" loading="lazy"/>
+ </div>
+ <section id="flow" class="block">
+  <div class="wrap split">
+   <div class="side"><span class="eyebrow">Flow</span><h2>制作の流れ</h2><div class="delivery" aria-hidden="true">
+      <img class="mailbox" src="./images/post.webp" width="400" height="400" alt="" loading="lazy"/>
+      <img class="package" src="./images/letter.webp" width="240" height="240" alt="" loading="lazy"/>
+      <canvas width="456" height="456"></canvas>
+      <svg class="ding" viewBox="0 0 64 66" fill="none" stroke="#df3820" stroke-width="6" stroke-linecap="round">
+       <path d="M13 24 22 5M30 37l25-15M36 55l17 1"/>
+      </svg>
+    </div></div>
+   <ol class="route">{flow.map(([title,text],i)=><li><span>STEP 0{i+1}</span><h3>{title}</h3><p>{text}</p></li>)}</ol>
+  </div>
+ </section>
+ </div>
+ <Return/>
+ <section id="faq" class="wrap block split"><div class="side"><span class="eyebrow">FAQ</span><h2>よくある質問</h2></div><Faq/></section>
+ <section id="contact" class="block">
+  <div class="wrap correspondence">
+   <div class="invitation">
+    <img class="foot-bird" src="./images/poppo-sm.webp" alt="" width="320" height="320" loading="lazy"/>
+    <h2>どんなページを<br/>つくりましょうか。</h2>
+
+    <p class="channels">メール・LINE・Instagram DM での<br/>受付を準備中です。</p>
+   </div>
+   <div class="draft">
+    <div class="address"><label for="message">{brand.name}さんへ</label>
+     <div class="frank" aria-hidden="true"><img src="./images/cloud.webp" alt="" loading="lazy" width="130" height="130"/><small>AIR MAIL</small></div>
+     <Postmark id="outgoing"/>
+    </div>
+    <textarea id="message" aria-label="ご相談の下書き" rows="5" placeholder="たとえば、&#10;来月、喫茶店を開きます。&#10;メニューと地図を載せたいのですが、&#10;何を用意すればいいですか？"></textarea>
+    <div class="draft-foot">
+     <p id="notice" role="status">下書き専用です。<br/>送信・保存はされません。</p>
+     <button id="copy" class="btn" disabled>下書きをコピー</button>
+    </div>
+   </div>
+  </div>
+ </section>
+ </main>
+ <footer><div class="wrap space"><a class="logo" href="#top"><img src="./mark.svg" width="64" height="50" alt=""/>{brand.name}</a><small>© {brand.en}</small><a href="#top" aria-label="ページ上部へ" class="circle up"><svg class="ico"><use href="#arrow"/></svg></a></div></footer>
+ <script src="../client.ts"></script>
+</body>
+</html>

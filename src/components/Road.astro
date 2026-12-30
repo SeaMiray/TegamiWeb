@@ -1,0 +1,66 @@
+---
+const route = 'M-120 176 C185 30 364 244 698 153 S1148 61 1560 185'
+---
+<div class="road" aria-hidden="true">
+ <div class="vista">
+  <svg viewBox="0 0 1440 237" fill="none" xmlns="http://www.w3.org/2000/svg">
+   <defs>
+    <g id="elm" stroke="#183e52" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+     <path fill="#a9d7ba" d="M-3 -40C-38 -36 -42 -66 -29 -83C-39 -106 -15 -135 1 -129C20 -131 35 -109 28 -90C47 -75 32 -33 -3 -40Z"/>
+     <path d="M1 1 -1 -95M0 -70l-16 -13M1 -56l18 -19M10 -99l4 -6"/>
+    </g>
+    <g id="pine" stroke="#193852" stroke-width="2.4" stroke-linejoin="round">
+     <path d="M-30 -24 -17 -50 -23 -49 -1 -114 26 -53 19 -53 34 -27Z" fill="#8ac4aa"/>
+     <path d="M0 -67 2 0M1 -45l-12 -11"/>
+    </g>
+   </defs>
+   <g class="distance">
+    <path fill="#e4f4eb" d="M-90 158Q48 41 238 72T576 90Q790 16 914 79Q1062 132 1260 68Q1382 24 1540 112V263H-90Z"/>
+    <path fill="#cce8dd" d="M-90 76Q188 154 309 111T578 102Q709 158 914 92T1218 96Q1370 144 1540 70V257H-90Z"/>
+    <g stroke="#7dabad" stroke-width="2" stroke-linecap="round">
+     <path d="M522 145l2-51h29l-1 52m-22-43h3m9 0h3m-15 9h3m9 0h3M565 144V87l14-14 21 15v50m-24-42h12m-9 9h8M641 139l1-46h40v34m-32-24h23m-23 10h23M1137 132V49h43v80m-32-67h3m12 0h5m-20 11h3m12 0h5M1195 120V68l22-12 23 11v50"/>
+    </g>
+   </g>
+   <g class="orchard">
+    <use href="#elm" transform="translate(74 141) scale(.69)"/>
+    <use href="#pine" transform="translate(132 150) scale(1.05)"/>
+    <use href="#elm" transform="translate(313 171) scale(.8)"/>
+    <use href="#pine" transform="translate(347 179) scale(.47)"/>
+    <use href="#elm" transform="translate(760 143) scale(.76)"/>
+    <use href="#pine" transform="translate(810 121) scale(.65)"/>
+    <use href="#elm" transform="translate(1075 109) scale(.53)"/>
+    <use href="#pine" transform="translate(1303 152) scale(.94)"/>
+    <use href="#pine" transform="translate(1356 167) scale(1.29)"/>
+    <use href="#elm" transform="translate(1401 171) scale(.86)"/>
+   </g>
+   <path fill="#102946" d={route+'V263H-120Z'}/>
+   <path class="roadline" d={route} transform="translate(0 26)" stroke="#91b4ca" stroke-width="2.6" stroke-dasharray="18 20" stroke-linecap="round"/>
+   <path class="lane" d={route}/>
+   <g class="van" transform="translate(678 158)">
+    <g class="bodywork" stroke="#102946" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+     <path d="M-75-34h-21m15 10h-8m19-21h-12" stroke-width="2"/>
+     <path fill="#ef4b31" d="M-63-15v-51q0-9 10-9H5q7 0 7 8v52Z"/>
+     <path fill="#fff9ec" d="M12-62h20q6 0 11 10l12 23 5 4v12h-48Z"/>
+     <path fill="#bce7ff" d="M19-55h15l12 23H19Z"/>
+     <path d="M27-36q0-13 7-13t7 13" fill="#fffcf1"/>
+     <path d="M25-46l15-2-3-5-10 1Z" fill="#ed4d32" stroke-width="1.5"/>
+     <path d="M36-44v.5m-16 18h6"/>
+     <path fill="#fceaaf" d="M-66-18H63v8H-66Z"/>
+     <path fill="#fff" d="M-44-56h37v25h-37z"/><path d="m-43-55 18 14 17-14"/>
+     <path d="M-25-37q-10-7-5-10 3-2 5 1 4-4 6 0 2 3-6 9Z" fill="#eb3b28" stroke="none"/>
+    </g>
+    {[-40,37].map(x=><g transform={'translate('+x+' -12)'}>
+     <circle r="12.8" fill="#102946"/><circle r="7" fill="#fff9ec"/>
+     <path d="M-4 0h8" stroke="#102946" stroke-width="3" stroke-linecap="round" class="hub"/>
+    </g>)}
+   </g>
+  </svg>
+ </div>
+</div>
+<style>
+ .road{overflow:clip;position:relative;z-index:1;pointer-events:none;margin:-22px 0 -2px}
+ .vista{position:relative;left:50%;transform:translateX(-50%);width:max(100%,960px)}
+ svg{display:block;width:100%;overflow:visible}
+ .bodywork{transform-origin:bottom center;transform-box:fill-box}
+ @media(max-width:700px){.road{margin-top:-12px}.vista{width:860px}}
+</style>
