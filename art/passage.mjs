@@ -18,8 +18,8 @@ try{
    const r=s=>document.querySelector(s).getBoundingClientRect()
    const port=r('.harbor').top, h=innerHeight
    return {port:port-h*1.02+(.88*h+r('.harbor').height*.31)*.486,
-    chute:r('.price-title').top-h*.52, stamps:r('.plans').bottom-h*.62,
-    arrive:r('#simulator').top-h*.31,flow:r('#flow').top-h*.15,
+    chute:r('.price-title').top-h*.52, stamps:r('.included').bottom-h*.62,
+    arrive:r('.agreement').top-h*.31,flow:r('#flow').top-h*.15,
     faq:r('.postroute').top-h*.47,contact:r('#contact').top-h*.15}
  })
  const go=async y=>{await p.evaluate(top=>scrollTo({top,behavior:'instant'}),y);await p.waitForTimeout(460)}

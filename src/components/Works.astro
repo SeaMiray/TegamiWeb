@@ -25,8 +25,7 @@ import {works} from '../data'
     <article>
      <button class="view" aria-haspopup="dialog" aria-label={item.title+'を拡大する'}>
       <div class={'sample '+(item.concept?item.file:'client')}>
-       <img data-photo={'./images/'+item.file+'.webp'} alt={item.alt} width="1250" height="810" decoding="async"/>
-       <noscript><img src={'./images/'+item.file+'.webp'} alt={item.alt} width="1250" height="810"/></noscript>
+       <img loading="lazy" src={'./images/'+item.file+'.webp'} alt={item.alt} width="1250" height="810" decoding="async"/>
        {item.concept && item.file==='bread' && <><span>麦と朝 <small>BAKERY &amp; COFFEE</small></span><em>朝九時、<br/>パンが焼けます。</em><small>Our bread　　 About　　 Access　　☰</small></>}
        {item.concept && item.file==='hair' && <><span>mizu<br/><i>hair.</i></span><small>HAIR DESIGN STUDIO　 /　 TOKYO</small><em>Reservation　↗</em></>}
        {item.concept && item.file==='house' && <><span>稜線建築設計</span><small>PROJECTS　　 PROFILE　　 CONTACT</small><em>RYOSEN</em></>}
@@ -66,8 +65,7 @@ import {works} from '../data'
  .view:focus-visible{outline-offset:-6px}
  .sample{font-family:Georgia,'Yu Mincho',serif;font-weight:400;container-type:inline-size;position:relative;aspect-ratio:1.65;overflow:hidden;text-align:left}
  .sample img{width:100%;height:100%;object-fit:cover;transition:scale .7s}
- .sample img[data-photo]:not([src]){display:none}
- .sample>*:not(img,noscript){position:absolute;z-index:1}
+ .sample>*:not(img){position:absolute;z-index:1}
  .sample em{font-style:normal}
  .view:hover img{scale:1.04}
  .bread{color:#fff6da;background:#271e18}
@@ -131,17 +129,6 @@ import {works} from '../data'
 </style>
 <script>
  const gallery=document.querySelector<HTMLElement>('.gallery')!
- const loadExamples=()=>{
-   gallery.querySelectorAll<HTMLImageElement>('img[data-photo]:not([src])').forEach(el=>{el.src=el.dataset.photo!})
- }
- if('IntersectionObserver' in window){
-   const photos=new IntersectionObserver(entries=>{
-     if(!entries.some(entry=>entry.isIntersecting))return
-     loadExamples()
-     photos.disconnect()
-   },{rootMargin:'620px 0px'})
-   photos.observe(gallery)
- }else loadExamples()
  const items=Array.from(gallery.querySelectorAll('article'))
  const dialog=document.querySelector('dialog')!
  const stride=()=>items.length>1?items[1].offsetLeft-items[0].offsetLeft:1
@@ -159,9 +146,9 @@ import {works} from '../data'
  }
  sizes.forEach(btn=>btn.onclick=()=>setView(btn.dataset.view==='mobile'))
  for (const item of items) item.querySelector('button')!.addEventListener('click',()=>{
-   loadExamples()
    setView(matchMedia('(max-width: 640px)').matches)
    preview.replaceChildren(item.querySelector('.sample')!.cloneNode(true))
+   preview.querySelector('img')!.loading='eager'
    dialog.querySelector('h3')!.textContent=item.querySelector('h3')!.textContent
    dialog.querySelector('.dialog-copy span')!.textContent=item.querySelector('.caption small')!.textContent
    dialog.querySelector('p')!.textContent=item.querySelector('p')!.textContent

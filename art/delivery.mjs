@@ -14,6 +14,9 @@ async function check(width,height){
  const go=async(selector,y)=>page.evaluate(([s,y])=>{
    window.scrollTo({top:document.querySelector(s).getBoundingClientRect().top+scrollY-y,behavior:'instant'})
  },[selector,y])
+ await page.locator('.contact-btn').click()
+ await page.waitForFunction(()=>location.hash==='#contact'&&document.querySelector('#contact').getBoundingClientRect().top<88)
+ await page.waitForFunction(()=>[...document.querySelectorAll('main img[src]')].every(img=>img.complete&&img.naturalWidth>0))
  await go('#service',80)
  assert.equal(await page.locator('.hello h2 span').evaluate(el=>el.getClientRects().length),1)
  await go('#works',80)
@@ -24,15 +27,15 @@ async function check(width,height){
    assert.ok(await page.locator('.close').evaluate(el=>el.getBoundingClientRect().top>=el.closest('dialog').getBoundingClientRect().top))
  }
  await page.keyboard.press('Escape')
- await go('#simulator',84)
+ await go('.agreement',height*.26)
  await page.locator('.cargo.rendered').waitFor()
  const run=async()=>{
-   await go('#simulator',Math.round(height*.54))
+   await go('#price',Math.round(height*.54))
    await page.waitForTimeout(320)
    const result=await page.evaluate(async()=>{
      const get=s=>document.querySelector(s)
      const end=get('#flow .wrap').getBoundingClientRect().top+scrollY
-     const choices=[...document.querySelectorAll('#quiz button,#quiz a,#quiz h4')]
+     const choices=[...document.querySelectorAll('.rate .btn,.included h3,.included p,.agreement dt,.agreement dd')]
      const letter=get('.cargo img')
      let visible=0,min=Infinity
      for(let y=scrollY;y<end;y+=10){
@@ -55,17 +58,6 @@ async function check(width,height){
    assert.ok(!result.overlap&&result.visible>5&&result.min>38,JSON.stringify({width,result}))
    await page.locator('.delivery.rendered').waitFor()
  }
- await run()
- await go('#simulator',84)
- await page.waitForTimeout(350)
- const choose=()=>page.locator('#quiz button:not(.back)').first().click()
- await choose()
- await page.waitForTimeout(500)
- await page.locator('#quiz .back').first().click()
- await choose();await choose();await choose()
- await page.waitForTimeout(970)
- assert.equal(await page.getAttribute('.parcel','data-step'),'3')
- assert.ok(await page.locator('.cargo.rendered').isVisible())
  await run()
  await go('#faq',80)
  await page.locator('.u424-q').first().click()

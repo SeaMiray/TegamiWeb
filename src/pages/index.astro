@@ -1,5 +1,7 @@
 ---
-import {brand,nav,plans,yen,flow} from '../data'
+import {brand,nav,plan,yen,flow,rate} from '../data'
+import Foot from '../components/Foot.astro'
+import Channels from '../components/Channels.astro'
 import Service from '../components/Service.astro'
 import Postmark from '../components/Postmark.astro'
 import Return from '../components/Return.astro'
@@ -13,9 +15,8 @@ import '@fontsource/zen-maru-gothic/900.css'
 import '../style.css'
 import '../motion.css'
 import '../passage.css'
-const base=plans[0]
-const title=brand.name+'｜ホームページ制作と、メールで頼める更新・保守'
-const description=brand.name+'は、個人やお店、小さな会社のためのWeb制作スタジオです。初期費用'+base.initial+'円、月額'+yen(base.monthly)+'円から。ご相談も公開後の更新も、全国どこからでもオンラインで。'
+const title=brand.name+'｜ホームページ制作と、メールやLINEで頼める更新・保守'
+const description=brand.name+'は、個人やお店、小さな会社のためのWeb制作スタジオです。'+rate+'のワンプランで、最大'+plan.pages+'ページの制作と月最大'+plan.updates+'回の更新に対応。ご相談は全国からオンラインで。'
 const site=new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/'), Astro.site!)
 
 ---
@@ -51,7 +52,7 @@ const site=new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/'), Astro.site!)
  <header>
   <div class="bar">
    <a class="logo" href="#top"><img src="./mark.svg" width="64" height="50" alt=""/>{brand.name}</a>
-   <nav id="nav" aria-label="メイン">{nav.map(([id,label])=><a href={'#'+id}>{label}</a>)}<a href="#simulator" class="mobile-only">料金シミュレーター</a></nav>
+   <nav id="nav" aria-label="メイン">{nav.map(([id,label])=><a href={'#'+id}>{label}</a>)}</nav>
    <a class="btn contact-btn" href="#contact"><svg class="ico"><use href="#mail"/></svg>お問い合わせ</a>
    <button class="mobile-only menu" aria-label="メニュー" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
   </div>
@@ -92,7 +93,7 @@ const site=new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/'), Astro.site!)
     <svg class="rays" viewBox="0 0 90 80" fill="currentColor" aria-hidden="true"><path d="M64 42Q48 8 52 7q6-4 12 15l4 17q1 6-4 3M43 58Q9 46 9 37q1-4 10 0l27 17q3 5-3 4M41 75q-12 5-22 3-6-4 4-7l17-1q7 2 1 5"/></svg>
    </div>
    <div class="offer">
-    <p>初期費用<strong>{yen(base.initial)}</strong>円、月額<strong>{yen(base.monthly)}</strong>円から。<br/>公開後の更新は、メール一本で頼めます。</p>
+    <p>初期費用<strong>{yen(plan.initial)}</strong>円、月額<strong>{yen(plan.monthly)}</strong>円（税込）のワンプラン。<br/>公開後の更新は、メールやLINE一本で頼めます。</p>
     <div class="actions"><a class="btn red" href="#price">料金プランを見る<svg class="ico"><use href="#arrow"/></svg></a><a href="#works" class="btn white">制作事例を見る<svg class="ico"><use href="#arrow"/></svg></a></div>
    </div>
   </div>
@@ -148,7 +149,7 @@ const site=new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/'), Astro.site!)
     <div class="foot-bird"><img src="./images/poppo-sm.webp" alt="" width="320" height="320" loading="lazy"/></div>
     <h2>どんなページを<br/>つくりましょうか。</h2>
 
-    <p class="channels">メール・LINE・Instagramでの受付を準備中です。</p>
+    <p class="channels">下書きをコピーして、お好きな窓口に貼り付けてお送りください。</p>
    </div>
    <div class="draft">
     <div class="address"><label for="message">{brand.name}さんへ</label>
@@ -157,15 +158,16 @@ const site=new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/'), Astro.site!)
     </div>
     <textarea id="message" aria-label="ご相談の下書き" rows="5" placeholder="来月、喫茶店を開きます。&#10;メニューと地図を載せるには&#10;何を用意すればいいですか？"></textarea>
     <div class="draft-foot">
-     <p id="notice" role="status">下書き専用です。<br/>送信・保存はしません。</p>
+     <p id="notice" role="status">ここでは送信・保存されません。</p>
      <button id="copy" class="btn" disabled>下書きをコピー</button>
     </div>
    </div>
   </div>
+  <Channels/>
  </section>
  </div>
  </main>
- <footer><div class="wrap space"><a class="logo" href="#top"><img src="./mark.svg" width="64" height="50" alt=""/>{brand.name}</a><small>© {brand.en}</small><a href="#top" aria-label="ページ上部へ" class="circle up"><svg class="ico"><use href="#arrow"/></svg></a></div></footer>
+ <Foot/>
  <script src="../client.ts"></script>
 </body>
 </html>

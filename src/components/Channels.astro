@@ -1,0 +1,32 @@
+---
+import {channels} from '../data'
+---
+<div class="destinations wrap" aria-label="お問い合わせ先" role="group">
+ {channels.map(({href,id,name},i)=>
+  <a href={href} target={i?'_blank':undefined} rel={i?'noopener noreferrer':undefined}>
+   <svg class="symbol" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    {i===0?<><rect x="2" y="6" width="28" height="20" rx="4"/><path d="m3 8 11 9q2 2 4 0l11-9"/></>:
+     i===1?<><path d="M30 14c0 7-8 12-16 16l1-5C-3 24-2 3 16 3c8 0 14 5 14 11Z"/><path d="M10 14h.5m5.5 0h.5m5.5 0h.5" stroke-width="3"/></>:
+     <><rect x="3" y="3" width="26" height="26" rx="8"/><circle cx="16" cy="16" r="6"/><circle cx="23.5" cy="8.5" r=".7"/></>}
+   </svg>
+   <span>{name}<small>{id}</small></span>
+   <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg>
+  </a>
+ )}
+</div>
+<style>
+ .destinations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(32px,4vw,56px);scroll-margin-bottom:24px}
+ a{display:flex;align-items:center;gap:14px;border-radius:20px;background:var(--cream);padding:22px 7%;box-shadow:0 5px #82b9db70;transition:transform .3s var(--ease);font:900 18px/1.5 var(--jp)}
+ a:hover{transform:translateY(-4px)}
+ small{display:block;font:500 15px/1.6 var(--en);letter-spacing:.015em}
+ .symbol{color:#c9341f;width:32px;flex:none}
+ a:nth-child(2) .symbol{color:#087642}
+ a:nth-child(3) .symbol{color:#ae376b}
+ .ico{margin-left:auto;rotate:-45deg;flex:none}
+ @media(max-width:1100px){a{font-size:16px;gap:9px;padding:17px 5%}small{font-size:13px}.symbol{width:26px}}
+ @media(max-width:900px){
+  .destinations{max-width:570px;grid-template-columns:1fr;margin-top:26px;gap:12px}
+  a{gap:16px;padding:13px 6%;border-radius:16px}
+  small{font-size:14px}
+ }
+</style>

@@ -26,7 +26,19 @@ menu.onclick=()=>{
  expand(open)
  if(open)get('nav a').focus({preventScroll:true})
 }
-document.addEventListener('click',e=>{if(!(e.target as Element).closest('.menu'))expand(false)})
+// Keep native lazy loading on normal visits. Anchor jumps can skip entire sections.
+function prepareImages(){
+ document.querySelectorAll<HTMLImageElement>('main img[loading="lazy"]').forEach(image=>{
+   if(!image.complete)image.loading='eager'
+ })
+}
+if(location.hash)prepareImages()
+window.addEventListener('hashchange',prepareImages)
+document.addEventListener('click',e=>{
+ const target=e.target as Element
+ if(!target.closest('.menu'))expand(false)
+ if(target.closest('a[href^="#"]'))prepareImages()
+})
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&header.classList.contains('expanded')){expand(false);menu.focus()}
 })
@@ -111,19 +123,20 @@ get('.bird').onclick=()=>{
 const message=get<HTMLTextAreaElement>('#message'),copy=get<HTMLButtonElement>('#copy'),notice=get('#notice')
 const info=notice.innerText
 const update=()=>{copy.disabled=!message.value.trim();notice.textContent=info}
-let prefix=''
-document.addEventListener('click',e=>{
- const link=(e.target as Element).closest<HTMLAnchorElement>('[data-plan]')
- if(!link)return
- let text=message.value
- if(prefix&&text.startsWith(prefix))text=text.slice(prefix.length)
- prefix=link.dataset.plan+'について相談したいです。\n'
- message.value=prefix+text
- update()
+const consultation=get<HTMLAnchorElement>('[data-draft]')
+consultation.addEventListener('click',()=>{
+ if(!message.value.trim()){
+   message.value=consultation.dataset.draft!
+   update()
+ }
 })
 message.addEventListener('input',update)
 update()
 copy.onclick=async()=>{
- try{await navigator.clipboard.writeText(message.value);notice.textContent='下書きをコピーしました。送信はされていません。'}
+ try{
+   await navigator.clipboard.writeText(message.value)
+   notice.textContent='コピーしました。下の窓口からお送りください。'
+   get('.destinations').scrollIntoView({block:'nearest'})
+ }
  catch{message.select();notice.textContent='選択した文章を端末のコピー機能でコピーしてください。'}
 }

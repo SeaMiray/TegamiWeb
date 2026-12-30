@@ -50,10 +50,8 @@
  html.moving .delivery.sent .ding{opacity:1;scale:1}
  html.moving .delivery .ding{scale:.3;transition:opacity .18s,scale .38s var(--ease)}
  html.moving .gallery article{transform-origin:50% 80%;transform:perspective(950px) rotateY(var(--fan,0deg)) rotateZ(var(--twist,0deg)) scale(var(--paper,1))}
- html.moving .plans article{position:relative}
- html.moving .plans article:after{content:"";pointer-events:none;position:absolute;bottom:-1px;left:0;right:0;border-bottom:1.5px solid var(--ink);transform-origin:left;scale:var(--ruled,0) 1}
- html.moving .plans article + article{border-color:transparent}
- html.moving .plans article:last-child:after{display:none}
+ html.moving .included article{border-color:transparent}
+ html.moving .included article:after{content:"";position:absolute;bottom:-1px;left:0;right:0;border-bottom:1px dashed #496783;transform-origin:left;scale:var(--ruled,0) 1}
  html.moving .address svg{scale:1.32;opacity:0;transition:scale .23s cubic-bezier(.3,1.7,.45,1),opacity .15s}
  html.moving .draft.stamped svg{opacity:.83;scale:1}
  html.moving .draft{translate:0 var(--lift,0px)}

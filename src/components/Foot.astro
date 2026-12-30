@@ -1,0 +1,27 @@
+---
+import {brand} from '../data'
+const home = import.meta.env.BASE_URL.replace(/\/?$/, '/')
+---
+<footer>
+ <div class="wrap space">
+  <a class="logo" href={Astro.url.pathname===home?'#top':home}><img src={home+'mark.svg'} width="64" height="50" alt=""/>{brand.name}</a>
+  <div class="policies">
+   <a href={home+'privacy/'}>プライバシーポリシー</a>
+   <a href={home+'law/'}>特定商取引法に基づく表記</a>
+  </div>
+  <small>© {brand.en}</small>
+  <a href="#top" aria-label="ページ上部へ" class="circle up"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+ </div>
+</footer>
+<style>
+ .policies{display:flex;flex-wrap:wrap;gap:10px 24px;margin-left:5%;font-size:14px}
+ .policies a:hover{text-decoration:underline;text-underline-offset:.3em}
+ @media(max-width:960px){
+  footer .space{flex-wrap:wrap;gap:16px 0}
+  .policies{order:1;width:100%;margin:0;font-size:13px}
+ }
+ @media(max-width:480px){
+   footer small{order:2;width:100%;margin:0}
+   .policies{flex-direction:column}
+ }
+</style>

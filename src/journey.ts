@@ -67,7 +67,7 @@ function measure(){
  stamp.y-=lift
  const steps=Array.from(document.querySelectorAll('ol.route li'),el=>el.getBoundingClientRect().top+scrollY+12)
  return {mail:measureMail(bounds),pageHeight:document.documentElement.scrollHeight,faq,side,roost,list,nest,stamp,stage,street,hero,flow,steps,narrow,road:bounds('.vista'),price:bounds('#price'),
-  plans:bounds('.plans'),works:bounds('#works'),gallery:bounds('.gallery'),
+  works:bounds('#works'),gallery:bounds('.gallery'),
   returnPath:bounds('.postroute'),contact:bounds('#contact'),height:innerHeight,width:document.documentElement.clientWidth}
 }
 
@@ -75,7 +75,7 @@ export function createJourney(request:()=>void){
  const mail=mailRun()
  const paper=new Sequence('.cargo canvas','paper',[1,17,33],request)
  const courier=new Sequence('.courier canvas','courier',[1,17],request)
- const parcel=get('.parcel'),returning=get('.courier'),finalNote=get('.last-letter'),perching=get('.roost')
+ const returning=get('.courier'),finalNote=get('.last-letter'),perching=get('.roost')
  const craft=new Sequence('.aircraft canvas','plane',[1,17,33],request)
  const fly=new Sequence('.pilot','fly',[1,13,25,37],request)
  fly.add(53,'./motion/hello1.webp')
@@ -91,7 +91,7 @@ export function createJourney(request:()=>void){
  const chassis=get<SVGElement>('.bodywork')
  const laneLength=lane.getTotalLength()
  const cards=document.querySelectorAll<HTMLElement>('.gallery article')
- const rates=document.querySelectorAll<HTMLElement>('.plans article')
+ const rates=document.querySelectorAll<HTMLElement>('.included article')
  const works=get('#works'), route=get('.route'), steps=document.querySelectorAll<HTMLElement>('.route li')
  const draft=get('.draft'),contact=get('#contact'),delivery=get('.delivery')
  const ruffles=['.rays','.scroll','.swallows','.plane'].map(el=>get<HTMLElement>(el))
@@ -99,26 +99,7 @@ export function createJourney(request:()=>void){
  let geometry=measure(), dirty=false, active=false
  const resize=()=>{dirty=true;request()}
  const observer=new ResizeObserver(resize)
- for (const s of ['main','.hero','#service','#flow','.plans','.gallery','#faq','#simulator','.draft','.stage']) observer.observe(get(s))
- // Back and reset start from the currently displayed pose.
- const poses=[9,17,25,40]
- let paperFrame=poses[Number(parcel.dataset.step)],from=paperFrame,to=paperFrame,when=0
- new MutationObserver(()=>{
-   from=paperFrame
-   to=poses[Number(parcel.dataset.step)]
-   when=performance.now()
-   request()
- }).observe(parcel,{attributes:true,attributeFilter:['data-step']})
- function foldPaper(open:number){
-   if(paperFrame!==to){
-     const t=clamp((performance.now()-when)/Math.min(850,Math.abs(to-from)*54))
-     paperFrame=mix(from,to,t)
-     if(t<1)request()
-   }
-   const closed=to===poses.at(-1)?40:1
-   const frame=mix(closed,paperFrame,open)
-   paper.draw(open>0?Math.round(frame):0)
- }
+ for (const s of ['main','.hero','#service','#flow','.included','.gallery','#faq','.agreement','.draft','.stage']) observer.observe(get(s))
  get('#faq').addEventListener('click',event=>{
    if(!active||!(event.target as Element).closest('.u424-q'))return
    returning.querySelector('canvas')!.animate([
@@ -254,7 +235,7 @@ export function createJourney(request:()=>void){
    works.style.setProperty('--insetX',px((1-enter)*-.045*width))
  }
  function portfolio(y:number){
-   const {gallery,height,plans}=geometry
+   const {gallery,height}=geometry
    const start=(y+height-gallery.top)/height
    cards.forEach((el,i)=>{
      const t=1-ease(-.06+i*.045,.41+i*.045,start)
@@ -264,7 +245,7 @@ export function createJourney(request:()=>void){
      el.style.setProperty('--pan',String((1-ease(.15,1.12,start))*.085+1))
    })
    rates.forEach((el,i)=>{
-     const top=plans.top+plans.h/rates.length*(i+1)
+     const top=geometry.mail.stamps[i].y
      el.style.setProperty('--ruled',String(ease(0,.36,(y+height-top)/height)))
    })
  }
@@ -353,10 +334,10 @@ export function createJourney(request:()=>void){
     if(changed(gallery.top-height,price.top+price.h))portfolio(y)
     if(changed(gallery.top-height*1.05,flow.top+flow.h)){
       if(y>geometry.mail.port.top-1.65*height&&y<price.top+20)craft.warm()
-      if(y>geometry.mail.sim.top-1.6*height&&y<flow.top)paper.warm()
+      if(y>geometry.mail.agreement.top-1.6*height&&y<flow.top)paper.warm()
       const state=mail.update(y,height,geometry.width,geometry.mail,posted(y))
       craft.draw(state.plane)
-      foldPaper(state.open)
+      paper.draw(state.paper)
     }
     if(y>flow.top-height*1.6&&y<flow.top+flow.h)letter(y)
     if(changed(geometry.returnPath.top-height*1.1,geometry.returnPath.y+height*.25))returnFlight(y)

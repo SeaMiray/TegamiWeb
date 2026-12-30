@@ -14,9 +14,9 @@ try {
  p.on('pageerror',e=>console.log(e))
  await p.goto(process.env.URL||'http://127.0.0.1:4322/')
  await p.evaluate(()=>document.fonts.ready)
- const {hero,hill,port,sim,flow,last,contact,max}=await p.evaluate(()=>{
+ const {hero,hill,port,terms,flow,last,contact,max}=await p.evaluate(()=>{
    const r=s=>document.querySelector(s).getBoundingClientRect()
-   return {hero:r('.hero').height,hill:r('.vista').top+r('.vista').height/2,port:r('.harbor').top,sim:r('#simulator').top,flow:r('#flow').top,last:r('.route li:last-child').top,contact:r('#contact').top,max:document.documentElement.scrollHeight-innerHeight}
+   return {hero:r('.hero').height,hill:r('.vista').top+r('.vista').height/2,port:r('.harbor').top,terms:r('.agreement').top,flow:r('#flow').top,last:r('.route li:last-child').top,contact:r('#contact').top,max:document.documentElement.scrollHeight-innerHeight}
  })
  const go=async top=>p.evaluate(y=>{window.scrollTo({top:y,behavior:'instant'});window.dispatchEvent(new Event('scroll'))},top)
  for(const y of [20,port-180,flow,contact,0]){await go(y);await p.waitForTimeout(620)}
@@ -38,7 +38,7 @@ try {
  const roof=hero-72
  const road=hill-height*.44
  const town=port-height*.45
- const note=sim-height*.28
+ const note=terms-height*.28
  const post=flow-height*.22
  const faq=last+height*.03
  const end=contact-height*.38

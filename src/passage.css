@@ -16,26 +16,19 @@
 .moving .cargo.rendered img{visibility:hidden}
 .cargo svg{position:absolute;width:88%;bottom:60%;left:6%;transform-origin:50% 100%;rotate:-2deg}
 #price{--space:clamp(84px,9vw,120px);position:relative;padding-top:clamp(60px,5.6vw,106px);padding-bottom:0}
-#price .plans,#price .caution,#price .price-title{margin-left:var(--space)}
-#price .plans article{position:relative}
-html.moving #price .plans:before{content:"";position:absolute;top:calc(clamp(60px,5.6vw,106px) * -.5);bottom:calc(100% - var(--trail-end,0px));left:calc(var(--space)*.36);width:0;border-left:2px dashed #7ca7b4;opacity:.63}
+#price>div,#price .exclusions{margin-left:var(--space)}
+html.moving #price:before{content:"";position:absolute;top:-2px;bottom:0;left:calc(var(--space)*.36);border-left:2px dashed #7ca7b4;opacity:.63}
 .souvenir{position:absolute;left:calc(var(--space)*-.64);width:calc(var(--space)*.66);top:50%;translate:-50% -50%;rotate:-9deg;background:#fff;box-shadow:0 0 0 1px #adc0b1;filter:drop-shadow(1px 3px 3px #50321125);padding:5px;outline:4px dotted white;outline-offset:-2px}
 .souvenir svg{width:100%;display:block}
 article:nth-child(2) .souvenir{rotate:6deg}
 article:nth-child(3) .souvenir{rotate:-4deg}
-#price #simulator{position:relative;margin-top:clamp(84px,9vw,142px);padding:4% 0 0;border-radius:0;background:transparent}
-#simulator:before{content:"";position:absolute;z-index:-1;inset:-2px calc(50% - 50vw) -4px;background:linear-gradient(180deg,#bce7ff,var(--cloud))}
-#simulator:after{content:"";position:absolute;z-index:-1;height:clamp(48px,6vw,113px);width:100vw;left:calc(50% - 50vw);bottom:100%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 110' preserveAspectRatio='none'%3E%3Cpath d='M0 72Q105 11 209 42T482 46Q628 15 717 54T980 40Q1177 -18 1440 52V111H0Z' fill='%23bce7ff'/%3E%3C/svg%3E") center bottom/100% 100%}
-@media(min-width:901px){#price .intro{padding-left:5%}}
-#price .parcel{width:min(63%,250px);aspect-ratio:1;margin:3% 0 0 7%;position:relative}
-#price .parcel img{width:100%;max-width:none;margin:0;display:block;position:static}
+.agreement:before{content:"";position:absolute;z-index:-1;inset:-2px auto -4px calc(50% - 50vw - var(--space)/2);width:100vw;background:linear-gradient(180deg,#bce7ff,var(--cloud))}
+.agreement:after{content:"";position:absolute;z-index:-1;height:clamp(48px,6vw,113px);width:100vw;left:calc(50% - 50vw - var(--space)/2);bottom:100%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 110' preserveAspectRatio='none'%3E%3Cpath d='M0 72Q105 11 209 42T482 46Q628 15 717 54T980 40Q1177 -18 1440 52V111H0Z' fill='%23bce7ff'/%3E%3C/svg%3E") center bottom/100% 100%}
 #faq.block{padding-top:clamp(32px,5vw,80px)}
 #flow.block{border-radius:0;padding-bottom:clamp(35px,4vw,76px);padding-top:clamp(90px,8vw,132px)}
 @media(max-width:1060px){
  .coast{left:65%;translate:-65% 0}
  #price.wrap{width:91%}
- #price .plans article{grid-template-columns:24% 36% 22% auto}
- #price .scope div span{margin-left:.5em;padding-left:.5em}
 }
 @media(max-width:800px){
  #price{--space:clamp(42px,11vw,76px)}
@@ -43,27 +36,7 @@ article:nth-child(3) .souvenir{rotate:-4deg}
  .harbor{height:225px}
  .night{translate:-65% 0;top:2%;width:21%}
   .aircraft{width:clamp(186px,44vw,252px);transform:translate(40vw,76px) translate(-50%,-50%)}
- #price .plans article{grid-template-columns:minmax(0,1fr) 110px}
- #price .intro{padding-left:0;margin-bottom:26px}
- #price .parcel{position:absolute;right:2%;top:-8px;margin:0;width:min(19%,80px)}
  #price .souvenir{padding:3px;width:calc(var(--space)*.73);outline-width:3px;outline-offset:-1px;top:45px}
- #price .scope p{text-wrap:pretty}
- #price .price-title p{font-size:clamp(12px,3.52vw,14px)}
- #price .plans h3{font-size:clamp(22px,6vw,24px)}
- #price .plans .btn{font-size:14px}
- #price #simulator{padding:28px 2% 0}
-}
-@media(max-width:900px){
- #price #simulator{display:block;padding:26px 0 0;max-width:600px;margin-inline:auto}
- #price .intro{display:flex;flex-direction:column;justify-content:center;min-height:clamp(78px,21vw,110px);padding:0 27% 0 0;margin-bottom:16px}
- #price .intro h3{font-size:clamp(18px,5.6vw,30px);white-space:nowrap}
- #price .intro .eyebrow{font-size:15px;margin-bottom:6px}
- #price .parcel{position:absolute;right:0;top:50%;translate:0 -50%;width:clamp(70px,25%,130px);margin:0}
- #price #quiz{margin-right:clamp(25px,7.5vw,40px);padding:clamp(14px,4vw,28px);min-height:0}
- #price #quiz button:not(.back){font-size:14px;padding:12px 10px}
- #price #quiz .btn{font-size:14px;padding-inline:6px}
- #price #quiz h4{font-size:clamp(17px,4.6vw,21px);margin-bottom:14px}
- #price #quiz .back{margin-right:10px}
 }
 @media(max-width:560px){
  .night{width:82px;left:54%;top:1px}
@@ -72,10 +45,6 @@ article:nth-child(3) .souvenir{rotate:-4deg}
  .vapor{top:0;height:80%}
 }
 @media(max-width:370px){
- #price .plans article{grid-template-columns:minmax(0,1fr) 97px}
- #price .plans .btn{font-size:13px;padding:0 8px}
- #price .price{font-size:13px}
- #price .price strong{font-size:25px}
  .night{width:64px;top:3px}
 }
 @media(prefers-reduced-motion:no-preference){
@@ -84,12 +53,9 @@ article:nth-child(3) .souvenir{rotate:-4deg}
  .moving .delivery.waiting .package{visibility:hidden}
  .moving .aircraft.rendered img{visibility:hidden}
  .moving .cargo{display:block;opacity:0}
- .moving .parcel img{visibility:hidden}
  .moving #price .souvenir{scale:var(--stuck,1);rotate:var(--tilt,0deg)}
- .moving #price .plans:before{height:var(--trail-end);bottom:auto}
  .moving .night{transform:translate(var(--lunar-x,0),var(--lunar-y,0)) rotate(var(--turn,0deg))}
  .moving .night svg{opacity:var(--light,1)}
  .moving .harbor .stars{opacity:var(--light,1)}
  .moving .coast .beam{transform:rotate(var(--beam,0deg))}
- .moving #price .plans article:after{border-bottom:1px dashed #496783}
 }

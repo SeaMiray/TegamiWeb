@@ -1,0 +1,67 @@
+---
+import {brand,mail} from '../data'
+import Foot from './Foot.astro'
+import '@fontsource-variable/outfit'
+import '@fontsource/zen-kaku-gothic-new/700.css'
+import '@fontsource/zen-maru-gothic/900.css'
+import '../style.css'
+interface Props {title:string; label:string; entries:string[][]}
+const {title,label,entries}=Astro.props
+const home=import.meta.env.BASE_URL.replace(/\/?$/, '/')
+---
+<!doctype html>
+<html lang="ja">
+<head>
+ <meta charset="utf-8"/>
+ <meta name="viewport" content="width=device-width, initial-scale=1"/>
+ <meta name="robots" content="noindex,nofollow"/>
+ <meta name="theme-color" content="#bce7ff"/>
+ <title>{title}｜{brand.name}</title>
+ <link rel="icon" href={home+'mark.svg'} type="image/svg+xml"/>
+</head>
+<body id="top">
+ <div class="wrap space mast">
+  <a class="logo" href={home}><img src={home+'mark.svg'} alt="" width="64" height="50"/>{brand.name}</a>
+  <a class="back" href={home}>← トップへ戻る</a>
+ </div>
+ <main>
+  <div class="heading">
+   <div><span class="eyebrow">{label}</span><h1>{title}</h1></div>
+   <img src={home+'images/letter.webp'} width="160" height="160" alt=""/>
+  </div>
+  <dl>
+   {entries.map(([key,value])=><div class="row"><dt>{key}</dt><dd>{value===mail?<a href={'mailto:'+mail}>{mail}</a>:value}</dd></div>)}
+  </dl>
+  <a class="btn" href={home+'#contact'}>お問い合わせへ →</a>
+ </main>
+ <Foot/>
+</body>
+</html>
+<style>
+ body{background:var(--sky)}
+ .mast{padding:24px 0}
+ .back{font-size:14px}
+ main{max-width:980px;width:92%;margin:15px auto 72px;background:var(--cream);padding:clamp(25px,5vw,72px);border-radius:5px;box-shadow:0 7px 0 #e9dfce,0 15px 35px #3868891a;position:relative}
+ main:before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(-55deg,#de4936 0 12px,transparent 12px 22px,#427caa 22px 34px,transparent 34px 44px)}
+ .heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px;position:relative}
+ .heading img{width:16%;rotate:-6deg}
+ main .heading h1{font-size:clamp(24px,3.6vw,46px);line-height:1.35;letter-spacing:-.035em;margin:0;text-wrap:balance}
+ dl,dd{margin:0}
+ dl{border-block:2px solid}
+ .row{display:grid;grid-template-columns:27% 1fr;gap:5%;padding:22px 0}
+ .row+.row{border-top:1px dashed #668caa}
+ dt{font:900 18px/1.75 var(--jp)}
+ dd{font-size:16px;line-height:1.95;overflow-wrap:anywhere;line-break:strict}
+ dd a,.back:hover{text-decoration:underline;text-underline-offset:4px}
+ main .btn{margin-top:30px;min-height:54px;font-size:16px}
+ @media(max-width:730px){
+  .mast{padding-block:20px}.back{font-size:12px}
+  main{margin:0 auto 45px;padding:34px 5vw}
+  .row{display:block;padding:17px 0}
+  dt{font-size:17px;margin-bottom:5px}
+  dd{font-size:15px}
+  .heading img{position:absolute;width:50px;top:-15px;right:0}
+  main .heading h1{font-size:clamp(20px,5.85vw,32px)}
+  .eyebrow{font-size:15px;margin-bottom:20px}
+ }
+</style>
