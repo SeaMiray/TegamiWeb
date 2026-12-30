@@ -2,11 +2,13 @@
 
 個人・お店・小規模な会社向けのホームページ制作と月額保守を紹介する、シングルページサイトです。
 
-**Cloudflare Pages の公開設定**　GitHub の `SeaMiray/TegamiWeb` を連携先に選び、本番ブランチを `main` に指定します。ルートディレクトリは空欄、ビルドコマンドは `npm run build`、出力先は `dist` です。Node.js のバージョンは [`.node-version`](.node-version) で指定しています。ドメイン直下に配信するため、環境変数 `PAGES_BASE` は設定しません。
+[てがみウェブを開く](https://tegamiweb.pages.dev/)
 
-[GitHub Pagesでサイトを開く](https://seamiray.github.io/TegamiWeb/)
+**Cloudflare Pages**　`SeaMiray/TegamiWeb` の `main` にプッシュすると、Cloudflare が自動でビルドし、成功した時点で本番サイトを更新します。GitHub Actions の完了を待つ必要はありません。仮の料金・制作事例を含むため、検索エンジン向けの `noindex` を維持しています。
 
-`main` へのプッシュ時に [GitHub Actions](.github/workflows/pages.yml) が依存関係の復元、型チェック、ビルド、GitHub Pages へのデプロイを行います。配信対象は `dist/` のみです。公開先のパスは `actions/configure-pages` の出力で設定します。現在は仮の料金・制作事例を含むため、検索エンジン向けに noindex を維持しています。
+Cloudflare Pages のプリセットは Astro、ルートディレクトリは空欄、ビルドコマンドは `npm run build`、出力先は `dist` です。Node.js のバージョンは [`.node-version`](.node-version) で指定しています。ドメイン直下に配信するため、環境変数 `PAGES_BASE` は設定しません。
+
+**GitHub Pages**　[既存のワークフロー](.github/workflows/pages.yml) も `main` へのプッシュで独立して動作します。こちらでは `actions/configure-pages` が返すパスを `PAGES_BASE` に指定します。
 
 **ローカルで確認**　[本番ビルドのローカルプレビュー](http://127.0.0.1:4322/)　／　[編集用サーバー](http://127.0.0.1:4321/)
 
